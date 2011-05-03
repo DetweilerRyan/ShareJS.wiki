@@ -129,4 +129,4 @@ Run this from a couple terminal windows when sharejs is running to see it go.
 	    // doc.close();
     });
 
-See [`doc/client.md`](ShareJS/blob/master/doc/client.md) for full API documentation, and `examples/node*` for some more example apps.
+See [[Client API]] for full API documentation, and `examples/node*` for some more example apps.
