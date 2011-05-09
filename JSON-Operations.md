@@ -75,7 +75,7 @@ Adds X to the number at PATH
 
 ---
 
-### Lists and Objects (aka Dictionaries)
+### Lists and Objects
 
 Lists and objects have the same set of operations (_Insert_, _Delete_, _Replace_, _Move_) but their semantics are different. To avoid ambiguity inside the transform function, list operations and object operations are named differently. (`li`, `ld`, `lm` for lists and `oi`, `od` and `om` for objects).
 
@@ -141,7 +141,19 @@ Usage:
 
     {p:PATH, lm:NEWINDEX}
 
-Moves the list element specified by `PATH` to a different place in the list, with index `NEWINDEX`. The new index must be valid (0 <= _index_ <= _list length_). Any elements between the old index and the new index will get new indicies, as appropriate.
+Moves the list element specified by `PATH` to a different place in the list, with index `NEWINDEX`. Any elements between the old index and the new index will get new indicies, as appropriate.
+
+The new index must be 0 <= _index_ < _list length_. The new index will be interpreted __after__ the element has been removed from its current position. Given the following data:
+
+    [100, 200, 300, 400]
+
+the following operation:
+
+    [{p:[1], lm:2}]
+
+will result in the following data:
+
+    [100, 300, 200, 400]
 
 
 #### Moving object elements / Renaming keys
