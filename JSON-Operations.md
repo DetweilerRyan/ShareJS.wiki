@@ -26,8 +26,6 @@ The path (`['a',0]`) describes how to reach the target element from the root. Th
 
 ### Number operations
 
-#### Add
-
 The only operation you can perform on a number is to add to it. Remember, you can always replace the number with another number by operating on the number's container.
 
 > Are there any other ways the format should support modifying numbers? Ideas:
@@ -37,11 +35,13 @@ The only operation you can perform on a number is to add to it. Remember, you ca
 >
 > I can't think of any good use cases for those operations...
 
+#### Add
+
 Usage:
 
     {p:PATH, na:X}
 
-Adds X to the number at PATH
+Adds X to the number at PATH. If you want to subtract, add a negative number.
 
 ---
 
