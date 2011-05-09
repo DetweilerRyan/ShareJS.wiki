@@ -24,7 +24,9 @@ The path (`['a',0]`) describes how to reach the target element from the root. Th
 
 ---
 
-### Add to a number
+### Number operations
+
+#### Add
 
 The only operation you can perform on a number is to add to it. Remember, you can always replace the number with another number by operating on the number's container.
 
