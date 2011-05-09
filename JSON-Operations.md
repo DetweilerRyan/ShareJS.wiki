@@ -145,7 +145,7 @@ Moves the list element specified by `PATH` to a different place in the list, wit
 
 The new index must be 0 <= _index_ < _list length_. The new index will be interpreted __after__ the element has been removed from its current position. Given the following data:
 
-    [100, 200, 300, 400]
+    ['a', 'b', 'c']
 
 the following operation:
 
@@ -153,7 +153,7 @@ the following operation:
 
 will result in the following data:
 
-    [100, 300, 200, 400]
+    ['a', 'c', 'b']
 
 
 #### Moving object elements / Renaming keys
