@@ -24,6 +24,25 @@ The path (`['a',0]`) describes how to reach the target element from the root. Th
 
 ---
 
+### Add to a number
+
+The only operation you can perform on a number is to add to it. Remember, you can always replace the number with another number by operating on the number's container.
+
+> Are there any other ways the format should support modifying numbers? Ideas:
+>
+> - Linear multiple as well (Ie, `x = Bx + C`)
+> - MAX, MIN, etc? That would let you do timestamps...
+>
+> I can't think of any good use cases for those operations...
+
+Usage:
+
+    {p:PATH, na:X}
+
+Adds X to the number at PATH
+
+---
+
 ### String operations
 
 The semantics of string operations is identical to the semantics of plain text operations. See [[Text Operations]] for specifics of how strings function under transformation.
@@ -53,25 +72,6 @@ Usage:
     {p:PATH, sd:TEXT}
 
 Delete `TEXT` at the location specified by `PATH`. The path must specify an offset in a string. `TEXT` must be contained at the location specified.
-
----
-
-### Add to a number
-
-The only operation you can perform on a number is to add to it. Remember, you can always replace the number with another number by operating on the number's container.
-
-> Are there any other ways the format should support modifying numbers? Ideas:
->
-> - Linear multiple as well (Ie, `x = Bx + C`)
-> - MAX, MIN, etc? That would let you do timestamps...
->
-> I can't think of any good use cases for those operations...
-
-Usage:
-
-    {p:PATH, na:X}
-
-Adds X to the number at PATH
 
 ---
 
