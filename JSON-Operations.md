@@ -1,13 +1,11 @@
 OT for JSON Draft Spec
 ======================
 
-> __NOTE:__ This is a draft spec. OT for JSON objects hasn't been implemented yet.
+> __NOTE:__ This is a draft spec. It is likely to change before OT for JSON objects is implemented.
 
 OT for JSON allows multiple users to collaborate on arbitrary documents described by JSON. This document specifies what operations are valid and how those operations behave when multiple users are editing at the same time.
 
-The document is stored by a plain [JSON](http://json.org/) object. When the document is first created, the object is empty (`{}`).
-
-> Should a new document be `{}` or `null`? Either would be easy to implement...?
+The document is stored by a plain [JSON](http://json.org/) object. When the document is first created, the document is `null`.
 
 Operations
 ----------
