@@ -85,7 +85,7 @@ Usage:
 
     Insert:  {p:PATH, li:NEWVALUE}
     Delete:  {p:PATH, ld:OLDVALUE}
-    Replace: {p:PATH, li:NEWVALUE, ld:OLDVALUE}
+    Replace: {p:PATH, ld:OLDVALUE, li:NEWVALUE}
 
 Inserts, deletes, or replaces the element at `PATH`.
 
@@ -93,7 +93,7 @@ The last element in the path specifies an index in the list where elements will 
 
 The replace operation:
 
-    {p:PATH, li:NEWVALUE, ld:OLDVALUE}
+    {p:PATH, ld:OLDVALUE, li:NEWVALUE}
 
 is equivalent to a delete followed by an insert:
 
@@ -119,7 +119,7 @@ Usage:
 
     Insert:  {p:PATH, oi:NEWVALUE}
     Delete:  {p:PATH, od:OLDVALUE}
-    Replace: {p:PATH, oi:NEWVALUE, od:OLDVALUE}
+    Replace: {p:PATH, od:OLDVALUE, oi:NEWVALUE}
 
 Set the element indicated by `PATH` from `OLDVALUE` to `NEWVALUE`. The last element of the path must be the key of the element to be inserted, deleted or replaced.
 
@@ -127,7 +127,7 @@ When inserting, the key must not already be used. When deleting or replacing a v
 
 As with lists, the replace operation:
 
-    {p:PATH, oi:NEWVALUE, od:OLDVALUE}
+    {p:PATH, od:OLDVALUE, oi:NEWVALUE}
 
 is equivalent to a delete followed by an insert:
 
