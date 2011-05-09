@@ -14,13 +14,13 @@ Like text operations, JSON operations are lists of components. The operation is 
 
 Each operation component is an object with a `p:PATH` component. The path is a list of keys to reach the target element in the document. For example, given the following document:
 
-    {'a':[100,200,300], 'b': 'hi'}
+    {'a':[100, 200, 300], 'b': 'hi'}
 
 An operation to delete the first array element (`100`) would be the following:
 
-    [{p:['a',0], ld:100}]
+    [{p:['a', 0], ld:100}]
 
-The path (`['a',0]`) describes how to reach the target element from the root. The first element is a key in the containing object and the second is an index into the array.
+The path (`['a', 0]`) describes how to reach the target element from the root. The first element is a key in the containing object and the second is an index into the array.
 
 ---
 
