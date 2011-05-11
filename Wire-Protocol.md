@@ -49,6 +49,8 @@ RESTful web protocol
 SocketIO Protocol
 =================
 
+> __NOTE:__ I'm working on a change to the way you create new documents. So, don't become too attached to the protocol defined below.
+
 The streaming protocol uses JSON messages sent over a standard [Socket.io](http://socket.io/) connection. A single socket.io connection can be used for many documents at the same time.
 
 Example
