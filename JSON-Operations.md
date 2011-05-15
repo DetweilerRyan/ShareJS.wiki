@@ -22,6 +22,21 @@ An operation to delete the first array element (`100`) would be the following:
 
 The path (`['a', 0]`) describes how to reach the target element from the root. The first element is a key in the containing object and the second is an index into the array.
 
+### Summary of operations
+
+<table><tr><th>op</th><th>function</th></tr>
+<tr><td><code>{p:[path], na:x}</code></td><td>adds <code>x</code> to the number at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,offset], si:s}</code></td><td>inserts the string <code>s</code> at offset <code>offset</code> into the string at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,offset], sd:s}</code></td><td>deletes the string <code>s</code> at offset <code>offset</code> from the string at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,idx], li:obj}</code></td><td>inserts the object <code>obj</code> before the item at <code>idx</code> in the list at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,idx], ld:obj}</code></td><td>deletes the object <code>obj</code> from the index <code>idx</code> in the list at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,idx], ld:before, li:after}</code></td><td>replaces the object <code>before</code> at the index <code>idx</code> in the list at <code>[path]</code> with the object <code>after</code>.</td></tr>
+<tr><td><code>{p:[path,idx1], lm:idx2}</code></td><td>moves the object at <code>idx1</code> before the object index <code>idx2</code> in the list at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,key], oi:obj}</code></td><td>inserts the object <code>obj</code> into the object at <code>[path]</code> with key <code>key</code>.</td></tr>
+<tr><td><code>{p:[path,key], od:obj}</code></td><td>deletes the object <code>obj</code> with key <code>key</code> from the object at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,key], od:before, oi:after}</code></td><td>replaces the object <code>before</code> with the object <code>after</code> at key <code>key</code> in the object at <code>[path]</code>.</td></tr>
+</table>
+
 ---
 
 ### Number operations
@@ -157,16 +172,4 @@ will result in the following data:
 
     ['a', 'c', 'b']
 
-
-#### Moving object elements / Renaming keys
-
-Usage:
-
-    {p:PATH, om:NEWKEY}
-
-Changes the key of the element specified by `PATH` to `NEWKEY`. There must not currently be an element in the object with a key of `NEWKEY`.
-
-
-> __NOTE:__ These move operations are currently pretty limited. They allows you to move data around inside a list or inside an object, but not to move data between separate objects or lists. I could definitely support that, but I can't think of any use cases where that would actually be useful.
->
 > You can always move by deleting the element & inserting it back elsewhere, but if you do that, any operations on the deleted element will be lost.
