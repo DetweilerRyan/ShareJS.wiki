@@ -31,7 +31,7 @@ The path (`['a', 0]`) describes how to reach the target element from the root. T
 <tr><td><code>{p:[path,idx], li:obj}</code></td><td>inserts the object <code>obj</code> before the item at <code>idx</code> in the list at <code>[path]</code>.</td></tr>
 <tr><td><code>{p:[path,idx], ld:obj}</code></td><td>deletes the object <code>obj</code> from the index <code>idx</code> in the list at <code>[path]</code>.</td></tr>
 <tr><td><code>{p:[path,idx], ld:before, li:after}</code></td><td>replaces the object <code>before</code> at the index <code>idx</code> in the list at <code>[path]</code> with the object <code>after</code>.</td></tr>
-<tr><td><code>{p:[path,idx1], lm:idx2}</code></td><td>moves the object at <code>idx1</code> before the object index <code>idx2</code> in the list at <code>[path]</code>.</td></tr>
+<tr><td><code>{p:[path,idx1], lm:idx2}</code></td><td>moves the object at <code>idx1</code> before the object at index <code>idx2</code> in the list at <code>[path]</code>.</td></tr>
 <tr><td><code>{p:[path,key], oi:obj}</code></td><td>inserts the object <code>obj</code> into the object at <code>[path]</code> with key <code>key</code>.</td></tr>
 <tr><td><code>{p:[path,key], od:obj}</code></td><td>deletes the object <code>obj</code> with key <code>key</code> from the object at <code>[path]</code>.</td></tr>
 <tr><td><code>{p:[path,key], od:before, oi:after}</code></td><td>replaces the object <code>before</code> with the object <code>after</code> at key <code>key</code> in the object at <code>[path]</code>.</td></tr>
