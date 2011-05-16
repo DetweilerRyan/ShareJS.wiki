@@ -1,6 +1,8 @@
 Wire protocol
 =============
 
+> Protocol version 0.2
+
 ShareJS has two wire protocols you can use to create, view and edit documents. These are:
 
 - REST frontend
@@ -116,18 +118,18 @@ Client:
 
 Server response:
 
-    {doc:DOCNAME, v:VERSION, snapshot:SNAPSHOT, <type:TYPE>, <meta:{...}>}
+    {doc:DOCNAME, snapshot:SNAPSHOT, v:VERSION, <type:TYPE>, <meta:{...}>}
 
 or
 
-    {doc:DOCNAME, error:ERRORMESSAGE}
+    {doc:DOCNAME, snapshot:null, error:ERRORMESSAGE}
 
 
 Request a document snapshot. If a type is specified, a document snapshot will only be returned if the real document's type matches.
 
 The format of the snapshot object is type dependant. For text, the snapshot is a string containing the contents of the document.
 
-If the document does not exist or an error occurred, `v:null` will be set in the response.
+If the document does not exist or any other error occurred, `snapshot:null` will be set in the response. However, __a null snapshot does not mean an error occurred__. Check the `error:ERRORMESSAGE` field to check for errors.
 
 Valid error messages:
 
