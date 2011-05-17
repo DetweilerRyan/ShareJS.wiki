@@ -136,6 +136,8 @@ Valid error messages:
 - __'Type mismatch':__ The requested document does not have the specified type
 - __'Document does not exist':__ The requested document does not exist
 
+Snapshot requests can be combined with _open_ and _create_ requests. If a document does not exist, and a client request contains `snapshot:null, type:TYPENAME, create:true`, the document will be created by the request. In this case, the server simply responds with `create:true`. The document snapshot can be inferred based on the fact that the document is brand new.
+
 > **NOTE:** Requesting a snapshot at a specified version may be added in a future version. Add an issue in the issue tracker if this is important to you.
 
 
