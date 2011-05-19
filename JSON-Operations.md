@@ -1,7 +1,5 @@
-OT for JSON Draft Spec
-======================
-
-> __NOTE:__ This is a draft spec. It is likely to change before OT for JSON objects is implemented.
+OT for JSON Spec
+================
 
 OT for JSON allows multiple users to collaborate on arbitrary documents described by JSON. This document specifies what operations are valid and how those operations behave when multiple users are editing at the same time.
 
