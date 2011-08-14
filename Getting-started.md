@@ -83,7 +83,7 @@ Add these script tags:
     <script src="http://ajaxorg.github.com/ace/build/src/ace.js"></script>
 	<script src="/socket.io/socket.io.js"></script>
 	<script src="/share/share.js"></script>
-	<script src="/share/share-ace.js"></script>
+	<script src="/share/ace.js"></script>
 
 And add this code:
 
