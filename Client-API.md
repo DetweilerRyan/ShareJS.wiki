@@ -123,6 +123,39 @@ All open methods in the client return `Document` objects. These objects are hand
 
 You cannot create documents directly. Instead, use any of the `open()` methods described above.
 
+
+    doc.getText()
+
+*(Text documents only)*
+Get the contents of the document as a string.
+
+
+    doc.insert(text, position, [function(appliedOp, error) {...}])
+
+*(Text documents only)*
+Insert the given text at the specified position in the document. The position is an integer specifying the character position from the start of the document.
+
+Eg: Given a document with text `abc`, insert a `d` at the end by calling `doc.insert('d', 3)`.
+
+Locally, the document is edited immediately. (If you call getText() straight after doc.insert, your document will already have been edited). The callback is called once the server has acknowledged the operation.
+
+The inserted text should use unix line endings.
+
+If you make multiple calls to `doc.insert()`, `doc.del()` and `doc.submitOp()` within the same event handler, your edits will be composed together and sent as a single operation.
+
+
+    doc.del(length, position, [function(appliedOp, error) {...}])
+
+*(Text documents only)*
+Delete `length` characters from the document at the specified position in the document. The position is an integer specifying the character position from the start of the document.
+
+Eg: Given a document with text `abcd`, delete the `d` at the end by calling `doc.del(1, 3)`.
+
+Locally, the document is edited immediately. (If you call getText() straight after doc.insert, your document will already have been edited). The callback is called once the server has acknowledged the operation.
+
+If you make multiple calls to `doc.insert()`, `doc.del()` and `doc.submitOp()` within the same event handler, your edits will be composed together and sent as a single operation.
+
+
     doc.snapshot
 
 The document's current state. For text documents, this is a string containing the contents of the document. This snapshot includes any modifications made locally which have not yet propogated to the server.
@@ -138,7 +171,9 @@ The document's version on the server. This is a number counting from 1 when the 
 The OT type of the document. This object contains the document type's OT functions. See the section on OT types for details.
 
 
-    doc.submitOp(op, [version], [function(appliedOp) {...}])
+    doc.submitOp(op, [version], [function(appliedOp, error) {...}])
+
+> **This is a pretty low level function for editing documents. If you're editing text, you probably want to use the high level API methods (insert(), del(), etc) instead.**
 
 Submit an operation to the document. The operation must be valid given the document's type. The operation will be applied to the local document snapshot immediately (before submitOp returns).
 
@@ -175,6 +210,27 @@ Close the document. When the server acknowledges that the document has been clos
 ### Events
 
 The document is a simple event emitter. Use `doc.on(event, callback)` to register callbacks and `doc.removeListener(event, callback)` to remove them.
+
+
+    doc.on('insert', function(text, position) {})
+
+*(Text documents only)*
+Emitted whenever a remote client inserts `text` at `position`. Positions are specified as character offsets from the start of the document.
+
+If a remote client makes multiple changes to the document within a single operation, the document snapshot will be updated with all changes before your callbacks are called.
+
+Eg: Given a document `ace`, a client inserts a `b` and a `d` to make the document `abcde`. You have registered `doc.on('insert', foo)`. ShareJS will call `foo('b', 1)` then `foo('d', 3)`.
+
+
+    doc.on('delete', function(text, position) {})
+
+*(Text documents only)*
+Emitted whenever a remote client deletes `text` at `position`. Positions are specified as character offsets from the start of the document.
+
+If a remote client makes multiple changes to the document within a single operation, the document snapshot will be updated with all changes before your callbacks are called.
+
+Eg: Given a document `abcde`, a client deletes a `b` and a `d` to make the document `ace`. You have registered `doc.on('delete', foo)`. ShareJS will call `foo('b', 1)` then `foo('d', 2)`.
+
 
     doc.on('remoteop', function(op) {})
 
