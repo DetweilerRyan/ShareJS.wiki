@@ -1,0 +1,20 @@
+## Version 0.3.0 ->
+
+**Action required**: Anyone using the JSON type must now include `<script src='share/json.js'/>`
+
+- Improved support for sharejs types to live outside of the compiled code bundle.
+- The JSON type now compiles separately (to `json.js`). This has reduced the standard share.js client size significantly (14k -> 9.5k).
+- Renamed `Document` to `Doc` to avoid confusion with `window.Document`
+- Changed the textarea code to use the new text API.
+
+## Version 0.2.3 -> 0.3.0
+
+**Action required**: Anyone using the ace editor should include `<script src='share/ace.js'/>` instead of `<script src='share/share-ace.js'/>`
+
+- Added support for type-specific APIs to be added to Document. [Blog post](http://josephg.com/post/8786167686/new-version-of-sharejs)
+- Added `window.sharejs.version` and `require('share').version` fields
+- Added more tests for the closure compiled code
+- Removed documentation in /docs (thats what the wiki is for)
+- Rewrote ace editor code to use new text API instead of generating ops directly
+- Updated to the most recent version of ace (Issue #21)
+- Renamed `share-ace.js` to `ace.js`. Code using the ace editor should be updated. `share-ace.js` is still there for now, but it will be removed in a subsequent version of ShareJS.
