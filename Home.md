@@ -2,11 +2,12 @@
 
 ## Using ShareJS
 
+- [[Changelog]]
 - [[Getting started]]
 - [[Client API]]
 - [[Server API]]
 
-## Protocol documents
+## Protocols
 
 - [[JSON Operations]]
 - [[Text Operations]]
