@@ -1,11 +1,13 @@
 ## Version 0.3.0 ->
 
 **Action required**: Anyone using the JSON type must now include `<script src='share/json.js'/>`
+**Action required**: Manually specifying a hostname to connect to is now in the new socket.io style. See client docs for details.
 
 - Improved support for sharejs types to live outside of the compiled code bundle.
 - The JSON type now compiles separately (to `json.js`). This has reduced the standard share.js client size significantly (14k -> 9.5k).
 - Renamed `Document` to `Doc` to avoid confusion with `window.Document`
 - Changed the textarea code to use the new text API.
+- ShareJS now uses socket.io 0.8 up from 0.6.
 
 ## Version 0.2.3 -> 0.3.0
 
