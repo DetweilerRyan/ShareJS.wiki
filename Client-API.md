@@ -24,7 +24,7 @@ From node.js:
 
     var sharejs = require('share').client;
 
-    sharejs.open('hello', 'text', {host: 'example.com', port: 8000}, function(doc, error) {
+    sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(doc, error) {
         ...
     });
 
@@ -44,7 +44,7 @@ From a website hosted elsewhere:
     <script src="http://example.com:8000/socket.io/socket.io.js"></script>
     <script src="http://example.com:8000/share/share.js"></script>
 
-    sharejs.open('hello', 'text', {host: 'example.com', port: 8000}, function(doc, error) {
+    sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(doc, error) {
         ...
     });
 
@@ -52,9 +52,11 @@ From a website hosted elsewhere:
 Opening documents
 -----------------
 
-    sharejs.open(docName, type, [options], function(doc, error){ ... })
+    sharejs.open(docName, type, [url], function(doc, error){ ... })
 
 Open a sharejs document with the given name and type. A handle to the document will be passed to the callback once its snapshot has been received by the server.
+
+This method is a convenience method for `connection.open`, below.
 
 If the document does not already exist, it will be created using the specified type before being returned to the callback. If the document already exists and has a different type, an error will be passed to the callback.
 
@@ -62,17 +64,11 @@ Document names are case sensitive.
 
 The type can be specified as a string (eg, `'text'`) or an object (eg, `require('share').types.text`).
 
-Options is an object which can contain the following fields:
+The URL is a socket.io URL. It looks like `http[s]://hostname:port/sjs`. (Note the `sjs` on the end specifies the default sharejs resource identifier. This may change in a future version.)
 
-- **`host`**: hostname of the sharejs server
-- **`port`**: port of the sharejs server
-- **`basePath`**: base path of the socket.io frontend. Leave this blank unless you've fiddled with it in the server configuration
+In web clients, the url can be left out. It will default to connecting to the originating server of the web page, ie:
 
-In web clients, options can be left out. It will default to:
-
-    {host: window.location.hostname, port: window.location.port}
-
-This method is a convenience method for `connection.open`, below.
+    '<PROTO>://<HOSTNAME>:<PORT>/sjs'
 
 ---
 
@@ -86,12 +82,12 @@ A Connection manages a connection to a share.js server. You only need one connec
 If you use the `sharejs.open` API (above), connections are created for you automatically.
 
 
-    connection = new sharejs.Connection(host, port, [basePath])
+    connection = new sharejs.Connection(host, port)
 
 Create a connection to a sharejs server running at the default hostname & path. Set basePath to whatever the socket.io basepath is set to in the server (blank if you haven't changed it).
 
 
-    connection.open(docName, type, function(doc, error) {...})
+    connection.open(docName, type, [url], function(doc, error) {...})
 
 Open a sharejs document with the given name and type. A handle to the document will be passed to the callback once its snapshot has been received by the server.
 
