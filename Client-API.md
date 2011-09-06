@@ -167,7 +167,7 @@ The document's version on the server. This is a number counting from 1 when the 
 The OT type of the document. This object contains the document type's OT functions. See the section on OT types for details.
 
 
-    doc.submitOp(op, [version], [function(appliedOp, error) {...}])
+    doc.submitOp(op, [function(appliedOp, error) {...}])
 
 > **This is a pretty low level function for editing documents. If you're editing text, you probably want to use the high level API methods (insert(), del(), etc) instead.**
 
@@ -175,9 +175,7 @@ Submit an operation to the document. The operation must be valid given the docum
 
 It will be applied to the server as soon as possible (only one op is allowed in-flight at a time). If multiple ops are applied within the same scheduler frame, they are composed together before being sent. Ie, if you call `doc.submit(op1); doc.submit(op2);`, the client will compose `op1` and `op2` for you.
 
-If a version is specified, it indicates the document version at which the operation is valid. Operations submitted against old document versions are transformed before being applied. (Think of this like `git rebase`). version must be >= the version at which the document was opened by the client. If it is left out, the current document version is assumed. If you don't know what any of this means, leave the version out.
-
-If a callback is specified, it will be called once the server has acknowledged the operation. It is passed the operation as it was accepted by the server, if thats interesting to you. This will not necessarily be the same as the op that was submitted originally. You don't need to wait for the callback before calling submitOp() again.
+If a callback is specified, it will be called once the server has acknowledged the operation. It is passed the operation as it was accepted by the server, or an error message in the second argument. This will not necessarily be the same as the op that was submitted originally. You don't need to wait for the callback before calling submitOp() again.
 
 If the op is invalid, submitOp will throw an exception and the document will not be modified. If your code generating the ops is correct, this should never happen.
 
