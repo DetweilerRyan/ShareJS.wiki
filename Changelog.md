@@ -1,7 +1,9 @@
 ## Version 0.3.0 -> 0.4.0
 
 **Action required**: Anyone using the JSON type must explicitly include `<script src='share/json.js'/>`
+
 **Action required**: Manually specifying a hostname to connect to is now in the new socket.io style. See client docs for details.
+
 **Action required**: The optional version parameter on `doc.submitOp` has been removed, because it really doesn't seem useful. File an issue if I'm wrong.
 
 - Improved support for sharejs types to live outside of the compiled code bundle.
