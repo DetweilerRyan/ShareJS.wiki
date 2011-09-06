@@ -6,6 +6,7 @@
 - [[Getting started]]
 - [[Client API]]
 - [[Server API]]
+- [[User access control]] **New!**
 
 ## Protocols
 
