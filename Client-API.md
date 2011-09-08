@@ -76,7 +76,7 @@ sharejs.open(docName, type, [url], function(doc, error){ ... })
 
     The URL is a socket.io URL. It looks like `http[s]://hostname:port/sjs`. (Note the `sjs` on the end specifies the default sharejs resource identifier. This may change in a future version.)
 
-    In web clients, the url can be left out. It will default to connecting to the originating server of the web page, ie: '<PROTO>://<HOSTNAME>:<PORT>/sjs'
+    The URL is only needed when using sharejs from a node.js app or when you're running sharejs from a different machine than the page's host. In the browser, it will default to 'PROTO://HOSTNAME:PORT/sjs'. If the default is fine, leave it out.
 
 
 ### Manually managed connections
