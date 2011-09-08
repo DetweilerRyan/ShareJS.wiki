@@ -5,6 +5,27 @@ OT for JSON allows multiple users to collaborate on arbitrary documents describe
 
 The document is stored by a plain [JSON](http://json.org/) object. When the document is first created, the document is `null`.
 
+To get started editing a JSON object from a browser, your code will look something like this:
+
+```html
+<script src="/socket.io/socket.io.js"></script>
+<script src="/share/share.js"></script>
+<script src="/share/json.js"></script>
+<script>
+  sharejs.open('mycooldoc', 'json', function(doc, error) {
+    doc.submitOp([{p:[], od:null, oi:'hi'}]);
+    ... etc
+  });
+</script>
+```
+
+Notice:
+
+- There is an additional javascript script loaded (`json.js`). This file defines the JSON OT type for ShareJS. This additional include is not required from a node.js client.
+- The type name of JSON documents is `json`.
+
+There is a complicated multiplayer game written against the JSON OT stack in `examples/hex.html`. You can play it [here](http://sharejs.org:8000/hex.html).
+
 Operations
 ----------
 
