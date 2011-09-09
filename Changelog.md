@@ -12,6 +12,7 @@
 - Changed the textarea code to use the new text API.
 - ShareJS now uses socket.io 0.8 up from 0.6.
 - ShareJS now supports [[User access control]]!
+- `Connection.open` now behaves better when the connection has been disconnected, or is disconnected while the document is being opened.
 
 ## Version 0.2.3 -> 0.3.0
 
