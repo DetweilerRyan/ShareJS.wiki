@@ -10,9 +10,10 @@
 - The JSON type now compiles separately (to `json.js`). This has reduced the standard share.js client size significantly (14k -> 9.5k).
 - Renamed `Document` to `Doc` to avoid confusion with `window.Document`
 - Changed the textarea code to use the new text API.
-- ShareJS now uses socket.io 0.8 up from 0.6.
+- ShareJS now uses socket.io 0.8 up from 0.6. Unfortunately, socket.io has lots of bugs related to connecting / disconnecting. If there are any more stable alternatives to socket.io, I'm happy to talk about moving.
 - ShareJS now supports [[User access control]]!
 - `Connection.open` now behaves better when the connection has been disconnected, or is disconnected while the document is being opened.
+- REST `options.delete` has been removed in favor of specifying an authentication function.
 
 ## Version 0.2.3 -> 0.3.0
 
