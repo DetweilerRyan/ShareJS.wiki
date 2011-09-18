@@ -70,7 +70,7 @@ sharejs.open(docName, type, [url], function(doc, error){ ... })
 
     If the document does not already exist, it will be created using the specified type before being returned to the callback. If the document already exists and has a different type, an error will be passed to the callback.
 
-    Document names are case sensitive.
+    Document names are case sensitive and cannot contain slashes (`/`).
 
     The type can be specified as a string (eg, `'text'`) or an object (eg, `require('share').types.text`).
 
