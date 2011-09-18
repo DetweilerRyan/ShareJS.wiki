@@ -1,3 +1,7 @@
+## Version 0.4.0 ->
+
+- Switched to uglifyjs from closure
+
 ## Version 0.3.0 -> 0.4.0
 
 **Action required**: Anyone using the JSON type must explicitly include `<script src='share/json.js'/>`
