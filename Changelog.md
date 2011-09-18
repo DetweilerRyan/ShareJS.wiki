@@ -1,6 +1,6 @@
 ## Version 0.4.0 ->
 
-- Switched to uglifyjs from closure
+- Switched to from [Closure](http://code.google.com/closure/compiler/) to [UglifyJS](https://github.com/mishoo/UglifyJS/) - http://josephg.com/post/10350736465/uglify
 
 ## Version 0.3.0 -> 0.4.0
 
