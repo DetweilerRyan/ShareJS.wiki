@@ -1,6 +1,7 @@
 ## Version 0.4.0 ->
 
 - Switched to from [Closure](http://code.google.com/closure/compiler/) to [UglifyJS](https://github.com/mishoo/UglifyJS/) - [Blog post](http://josephg.com/post/10350736465/uglify)
+- Removed `remotePort` from auth's `client` object. (Its not actually useful).
 
 ## Version 0.3.0 -> 0.4.0
 
