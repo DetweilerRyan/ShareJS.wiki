@@ -24,7 +24,6 @@ server.listen 8000
 - `id`: A random string associated with the client session.
 - `connectTime`: A Date which says when the session was established
 - `remoteAddress`: The IP or hostname of the client
-- `remotePort`: The port on the remote machine
 
 The client object is kept for as long as the client stays connected. ... So, you can cache your own custom data in the client object. For example, you could look up a user's session ID from their cookie in the http headers. Use the session ID to look up their username, and then put that in the client object.
 
