@@ -15,10 +15,10 @@ A document will consist of:
   - **Creation time**
   - **Last modified time**: This is updated automatically on each client each time it sees a document operation
   - **Session data**: An object with an entry for every client that is currently connected. Map clientIds to:
-    - **Username** (optional)
-    - **Cursor position** (type dependant)
-    - **Connection time** maybe?
-    - Any other user data. This can be filled in by the auth function when a client connects. (And maybe clients should be able to edit this as well?)
+      - **Username** (optional)
+      - **Cursor position** (type dependant)
+      - **Connection time** maybe?
+      - Any other user data. This can be filled in by the auth function when a client connects. (And maybe clients should be able to edit this as well?)
 
 Unlike the document data, metadata changes will not be persisted. Metadata changes will not bump the document's version number.
 
