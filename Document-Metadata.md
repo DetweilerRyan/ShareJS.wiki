@@ -1,4 +1,4 @@
-# Document metadata Design Proposal
+# Document Metadata Design Proposal
 
 > This feature isn't implemented yet
 
