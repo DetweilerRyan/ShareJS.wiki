@@ -1,7 +1,11 @@
-## Version 0.4.0 ->
+## Version 0.4.0 -> 0.4.1
 
 - Switched to from [Closure](http://code.google.com/closure/compiler/) to [UglifyJS](https://github.com/mishoo/UglifyJS/) - [Blog post](http://josephg.com/post/10350736465/uglify)
-- Removed `remotePort` from auth's `client` object. (Its not actually useful).
+- Removed `remotePort` from auth's `client` object. (Its not actually useful). I know this changes the api, I'm naughty.
+- Removed the junky comment header at the top of the compiled code
+- Fixed running `sharejs-exampleserver` from the command line after installing sharejs globally.
+- Added some missing tests (The people demand more tests!)
+- Swapped across to [node-hat](https://github.com/substack/node-hat) for generating IDs
 
 ## Version 0.3.0 -> 0.4.0
 
