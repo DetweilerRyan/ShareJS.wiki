@@ -1,7 +1,7 @@
 Wire protocol
 =============
 
-> Protocol version 0.2 - This protocol is be used by ShareJS 0.2, which hasn't been released yet.
+> Protocol version 1 - This protocol is used by ShareJS 0.4.
 
 ShareJS has two wire protocols you can use to create, view and edit documents. These are:
 
