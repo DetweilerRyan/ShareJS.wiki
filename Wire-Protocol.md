@@ -43,7 +43,9 @@ When a document is first created, it has:
 RESTful web protocol
 ====================
 
-... Spec not written yet ...
+Every document can be accessed through a RESTful interface, usually at `/doc/DOCNAME`.
+
+> **DOCUMENT ME**
 
 
 SocketIO Protocol
