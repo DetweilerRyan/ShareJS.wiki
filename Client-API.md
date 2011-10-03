@@ -61,8 +61,8 @@ From a website hosted elsewhere:
 * **open()**
 
     ```javascript
-sharejs.open(docName, type, [url], function(doc, error){ ... })
-```
+    sharejs.open(docName, type, [url], function(doc, error){ ... })
+    ```
 
     Open a sharejs document with the given name and type. A handle to the document will be passed to the callback once its snapshot has been received by the server.
 
@@ -92,16 +92,16 @@ If you use the `sharejs.open` API (above), connections are created for you autom
 * **new Connection()**
 
     ```javascript
-connection = new sharejs.Connection(host, port)
-```
+    connection = new sharejs.Connection(host, port)
+    ```
 
     Create a connection to a sharejs server running at the default hostname & path. Set basePath to whatever the socket.io basepath is set to in the server (blank if you haven't changed it).
 
 * **connection.open()**
 
     ```javascript
-connection.open(docName, type, [url], function(doc, error) {...})
-```
+    connection.open(docName, type, [url], function(doc, error) {...})
+    ```
 
     Open a sharejs document with the given name and type. A handle to the document will be passed to the callback once its snapshot has been received by the server.
 
@@ -117,8 +117,8 @@ connection.open(docName, type, [url], function(doc, error) {...})
 * **connection.openExisting()**
 
     ```javascript
-connection.openExisting(docName, function(doc, error) {...})
-```
+    connection.openExisting(docName, function(doc, error) {...})
+    ```
 
     Open an existing document. If the document does not exist, the callback is passed `null`.
 
@@ -126,8 +126,8 @@ connection.openExisting(docName, function(doc, error) {...})
 * **connection.disconnect()**
 
     ```javascript
-connection.disconnect()
-```
+    connection.disconnect()
+    ```
 
     Disconnect from the server. Once disconnected, all documents currently open through the connection will stop sending and receiving ops. There is no reconnect.
 
@@ -142,16 +142,16 @@ You cannot create documents directly. Instead, use any of the `open()` methods d
 * **doc.getText()** *(Text documents only)*
 
     ```javascript
-doc.getText()
-```
+    doc.getText()
+    ```
 
     Get the contents of the document as a string.
 
 * **doc.insert()** *(Text documents only)*
 
     ```javascript
-doc.insert(text, position, [function(appliedOp, error) {...}])
-```
+    doc.insert(text, position, [function(appliedOp, error) {...}])
+    ```
     
     Insert the given text at the specified position in the document. The position is an integer specifying the character position from the start of the document.
 
@@ -167,8 +167,8 @@ doc.insert(text, position, [function(appliedOp, error) {...}])
 * **doc.del()** *(Text documents only)*
 
     ```javascript
-doc.del(length, position, [function(appliedOp, error) {...}])
-```
+    doc.del(length, position, [function(appliedOp, error) {...}])
+    ```
 
     Delete `length` characters from the document at the specified position in the document. The position is an integer specifying the character position from the start of the document.
 
@@ -203,8 +203,8 @@ doc.del(length, position, [function(appliedOp, error) {...}])
 * **doc.submitOp()**
 
     ```javascript
-doc.submitOp(op, [function(appliedOp, error) {...}])
-```
+    doc.submitOp(op, [function(appliedOp, error) {...}])
+    ```
 
     **This is a pretty low level function for editing documents. If you're editing text, you probably want to use the high level API methods (insert(), del(), etc) instead.**
 
@@ -251,8 +251,8 @@ The document is a simple event emitter. Use `doc.on(event, callback)` to registe
 * **insert**
 
     ```javascript
-doc.on('insert', function(text, position) {})
-```
+    doc.on('insert', function(text, position) {})
+    ```
 
     *(Text documents only)*
     Emitted whenever a remote client inserts `text` at `position`. Positions are specified as character offsets from the start of the document.
@@ -265,8 +265,8 @@ doc.on('insert', function(text, position) {})
 * **delete**
 
     ```javascript
-doc.on('delete', function(text, position) {})
-```
+    doc.on('delete', function(text, position) {})
+    ```
 
     *(Text documents only)*
     Emitted whenever a remote client deletes `text` at `position`. Positions are specified as character offsets from the start of the document.
@@ -279,8 +279,8 @@ doc.on('delete', function(text, position) {})
 * **remoteop**
 
     ```javascript
-doc.on('remoteop', function(op) {})
-```
+    doc.on('remoteop', function(op) {})
+    ```
 
     Emitted each time the document is changed remotely with the op from the server. If you're hooking sharejs up to an editor, listen to this event and update the contents of the editor window accordingly.
 
@@ -289,8 +289,8 @@ doc.on('remoteop', function(op) {})
 * **change**
 
     ```javascript
-doc.on('change', function(op) {})
-```
+    doc.on('change', function(op) {})
+    ```
 
     Emitted each time the document is changed either locally or remotely. The op which modified the document is passed to the callback.
 
@@ -298,7 +298,7 @@ doc.on('change', function(op) {})
 * **closed**
 
     ```javascript
-doc.on('closed', function() {})
-```
+    doc.on('closed', function() {})
+    ```
 
     Emitted when the server has acknowledged that the document is closed.
