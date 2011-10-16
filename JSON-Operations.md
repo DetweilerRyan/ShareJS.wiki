@@ -1,7 +1,7 @@
 OT for JSON Spec
 ================
 
-OT for JSON allows multiple users to collaborate on arbitrary documents described by JSON. This document specifies what operations are valid and how those operations behave when multiple users are editing at the same time.
+OT for JSON allows multiple users to collaborate on arbitrary documents described by JSON. This document specifies what operations are valid and how those operations behave when multiple users are editing at the same time. If you want to know how to use JSON in ShareJS, see [[JSON Client API]].
 
 The document is stored by a plain [JSON](http://json.org/) object. When the document is first created, the document is `null`.
 
