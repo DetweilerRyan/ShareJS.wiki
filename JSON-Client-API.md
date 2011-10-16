@@ -11,6 +11,7 @@ todo.on('insert', function (pos, item) {
 })
 todo.on('child op', function (path, op) {
   var item_idx = path[0]
+  console.log("Item "+item_idx+" now reads "+todo.get()[item_idx])
   if (op.si != undefined) {
     // ...
   } else if (op.sd != undefined) {
