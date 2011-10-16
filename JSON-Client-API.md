@@ -116,5 +116,5 @@ todo.on('child op', function (path, op) {
 
     Emitted when a remote operation changes any element contained in `subdoc`.
     `path` is the path below this document, such that
-    `subdoc.get()[path[0]][path[1]][...]` is the affected element. `op` is
-    the raw operation that was applied.
+    `subdoc.get()[path[0]][path[1]][...][path[path.length-2]]` is the affected element, and `path[path.length-1]` is the index into that element (except for `na` operations, in which case there is no index). `op` is
+    the raw operation that was applied. See [[OT for JSON Spec]] for details.
