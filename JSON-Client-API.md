@@ -60,7 +60,15 @@ todo.on('child op', function (path, op) {
 
     Adds `amount` to the number.
 
+* **removeListener(l)**
 
+    ```javascript
+    subdoc = doc.at(...)
+    l = subdoc.on('insert', ...)
+    subdoc.removeListener(l)
+    // doc.removeListener(l) also works.
+    ```
+    
 ### Events
 
 * **insert**
