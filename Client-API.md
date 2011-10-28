@@ -48,7 +48,7 @@ From a website hosted elsewhere:
 <script src="http://example.com:8000/socket.io/socket.io.js"></script>
 <script src="http://example.com:8000/share/share.js"></script>
 <script>
-  sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(doc, error) {
+  sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(error, doc) {
       ...
   });
 </script>
