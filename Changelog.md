@@ -1,3 +1,13 @@
+## Version 0.4.1 ->
+
+**Action required**: The (still undocumented) server API has changed. Errors are passed as the first argument to all callbacks.
+
+- CouchDB support (Thanks @maxogden)
+- JSON OT has a nice new [API](https://github.com/josephg/ShareJS/wiki/JSON-Client-API)! (Thanks @nornagon)
+- For consistency with nodejs, made the server-side functions all pass an error as the first callback argument.
+- Swapped from tabs to spaces project-wide.
+
+
 ## Version 0.4.0 -> 0.4.1
 
 - Switched to from [Closure](http://code.google.com/closure/compiler/) to [UglifyJS](https://github.com/mishoo/UglifyJS/) - [Blog post](http://josephg.com/post/10350736465/uglify)
