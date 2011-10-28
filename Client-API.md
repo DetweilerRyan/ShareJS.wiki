@@ -25,7 +25,7 @@ From node.js:
 ```javascript
 var sharejs = require('share').client;
 
-sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(doc, error) {
+sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(error, doc) {
     ...
 });
 ```
@@ -36,7 +36,7 @@ From a website hosted by the share.js server:
 <script src="/socket.io/socket.io.js"></script>
 <script src="/share/share.js"></script>
 <script>
-  sharejs.open('hello', 'text', function(doc, error) {
+  sharejs.open('hello', 'text', function(error, doc) {
       ...
   });
 </script>
@@ -61,7 +61,7 @@ From a website hosted elsewhere:
 * **open()**
 
     ```javascript
-    sharejs.open(docName, type, [url], function(doc, error){ ... })
+    sharejs.open(docName, type, [url], function(error, doc){ ... })
     ```
 
     Open a sharejs document with the given name and type. A handle to the document will be passed to the callback once its snapshot has been received by the server.
@@ -100,7 +100,7 @@ If you use the `sharejs.open` API (above), connections are created for you autom
 * **connection.open()**
 
     ```javascript
-    connection.open(docName, type, [url], function(doc, error) {...})
+    connection.open(docName, type, [url], function(error, doc) {...})
     ```
 
     Open a sharejs document with the given name and type. A handle to the document will be passed to the callback once its snapshot has been received by the server.
@@ -117,7 +117,7 @@ If you use the `sharejs.open` API (above), connections are created for you autom
 * **connection.openExisting()**
 
     ```javascript
-    connection.openExisting(docName, function(doc, error) {...})
+    connection.openExisting(docName, function(error, doc) {...})
     ```
 
     Open an existing document. If the document does not exist, the callback is passed `null`.
@@ -151,7 +151,7 @@ For documentation on using JSON documents, see [[JSON Client API]].
 * **doc.insert()** *(Text documents only)*
 
     ```javascript
-    doc.insert(text, position, [function(appliedOp, error) {...}])
+    doc.insert(position, text, [function(error, appliedOp) {...}])
     ```
     
     Insert the given text at the specified position in the document. The position is an integer specifying the character position from the start of the document.
@@ -168,7 +168,7 @@ For documentation on using JSON documents, see [[JSON Client API]].
 * **doc.del()** *(Text documents only)*
 
     ```javascript
-    doc.del(length, position, [function(appliedOp, error) {...}])
+    doc.del(position, length, [function(error, appliedOp) {...}])
     ```
 
     Delete `length` characters from the document at the specified position in the document. The position is an integer specifying the character position from the start of the document.
@@ -204,7 +204,7 @@ For documentation on using JSON documents, see [[JSON Client API]].
 * **doc.submitOp()**
 
     ```javascript
-    doc.submitOp(op, [function(appliedOp, error) {...}])
+    doc.submitOp(op, [function(error, appliedOp) {...}])
     ```
 
     **This is a pretty low level function for editing documents. If you're editing text, you probably want to use the high level API methods (insert(), del(), etc) instead.**
@@ -252,7 +252,7 @@ The document is a simple event emitter. Use `doc.on(event, callback)` to registe
 * **insert**
 
     ```javascript
-    doc.on('insert', function(text, position) {})
+    doc.on('insert', function(position, text) {})
     ```
 
     *(Text documents only)*
@@ -266,7 +266,7 @@ The document is a simple event emitter. Use `doc.on(event, callback)` to registe
 * **delete**
 
     ```javascript
-    doc.on('delete', function(text, position) {})
+    doc.on('delete', function(position, text) {})
     ```
 
     *(Text documents only)*
