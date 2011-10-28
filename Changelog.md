@@ -1,10 +1,25 @@
 ## Version 0.4.1 ->
 
-**Action required**: The (still undocumented) server API has changed. Errors are passed as the first argument to all callbacks.
+**Action required**: The server and client APIs have changed. Errors are now passed as the first argument to all callbacks. This means:
+
+```javascript
+client.open('hello', 'text', function(doc, error) {
+  // ...
+});
+```
+
+becomes
+```javascript
+client.open('hello', 'text', function(error, doc) {
+  // ...
+});
+```
+
+This change also affects the (undocumented) server APIs. **Update your code!**
 
 - CouchDB support! (Thanks @maxogden)
 - JSON OT has a nice new [API](https://github.com/josephg/ShareJS/wiki/JSON-Client-API)! (Thanks @nornagon)
-- For consistency with nodejs, made the server-side functions all pass an error as the first callback argument.
+- For consistency with nodejs, made all callback functions all pass an error as the first callback argument.
 - Swapped from tabs to spaces project-wide.
 - Removed the need to compile the server. The project now depends on coffeescript directly and is compiled as needed.
 
