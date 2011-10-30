@@ -156,7 +156,7 @@ For documentation on using JSON documents, see [[JSON Client API]].
     
     Insert the given text at the specified position in the document. The position is an integer specifying the character position from the start of the document.
 
-    Eg: Given a document with text `abc`, insert a `d` at the end by calling `doc.insert('d', 3)`.
+    Eg: Given a document with text `abc`, insert a `d` at the end by calling `doc.insert(3,'d')`.
 
     Locally, the document is edited immediately. (If you call getText() straight after doc.insert, your document will already have been edited). The callback is called once the server has acknowledged the operation.
 
