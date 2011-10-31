@@ -6,10 +6,10 @@ The auth method is specified in the options object when a server is created:
 
 ```coffeescript
 options =
-	db:
-		type:'memory'
-	auth: (client, action) ->
-		action.accept()
+  db:
+    type:'memory'
+  auth: (client, action) ->
+    action.accept()
 
 server = connect(...)
 sharejs.attach server, options
@@ -46,7 +46,7 @@ Other fields:
 `create` | `create` | `docName`, `docType`, `meta` | Create a new document
 `get snapshot` | `read` | `docName` | Get a document snapshot
 `get ops` | `read` | `docName`, `start`, `end` | Get historical operations from `start` to `end` on the document. If `end` is null, the client is requesting all ops.
-`listen` | `read` | `docName` | The client is requesting a stream of all applied operations
+`open` | `read` | `docName` | The client is opening a document. This will result in a stream of all applied operations. It may be used in conjunction with `get ops`. (**This used to be called 'listen' in ShareJS 0.4**)
 `submit op` | `update` | `docName`, `op`, `v`, `meta` | Apply `op` to `docName` at version `v`
 `delete` | `delete` | `docName` | Permanently delete the named document
 
