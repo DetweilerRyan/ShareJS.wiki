@@ -1,6 +1,8 @@
 Client API
 ==========
 
+> **NOTE:** If you're using the most recent version of ShareJS in npm (0.4 or earlier), the error argument order is reversed: `function(doc, error)`.
+
 The client library lets you view and edit sharejs documents remotely using the server's socket.io frontend.
 
 The API lets you do the following things:
