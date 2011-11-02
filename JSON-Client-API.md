@@ -38,7 +38,7 @@ todo.on('child op', function (path, op) {
 
 * **subdoc.insert(pos, data, cb)** *(Strings and lists only)*
 
-    Inserts `data` before the element at `pos` in the string or list.
+    Inserts `data` at `pos` in the string or list. The item at `pos` (and everything after it) is pushed forward.
 
 * **subdoc.del(pos, length, cb)** *(Strings only)*
 
