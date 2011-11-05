@@ -1,4 +1,4 @@
-## Version 0.4.1 ->
+## Version 0.4.1 -> 0.5.0
 
 **Action required**: The server and client APIs have changed. Errors are now passed as the first argument to all callbacks. This means:
 
