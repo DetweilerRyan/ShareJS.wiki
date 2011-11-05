@@ -140,7 +140,7 @@ All open methods in the client return `Document` objects. These objects are hand
 
 You cannot create documents directly. Instead, use any of the `open()` methods described above.
 
-For documentation on using JSON documents, see [[JSON Client API]].
+For documentation on using JSON documents, see [[JSON Client API]]. All the methods in the JSON client API are accessible through the document object if you're using a JSON document.
 
 * **doc.getText()** *(Text documents only)*
 
