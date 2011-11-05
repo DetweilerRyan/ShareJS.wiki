@@ -1,3 +1,1 @@
-Sorry, but I haven't really documented the server API yet because I want to rewrite it to make it look like the client API.
-
-Ping me if this is too annoying and I'll make it a priority.
+The server API is unstable, and hence currently undocumented. This will change when 0.5.0 goes live.
