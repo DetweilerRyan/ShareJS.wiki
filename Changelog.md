@@ -26,6 +26,7 @@ This change also affects the (undocumented) server APIs. **Update your code!**
 - Removed the need to compile the server. The project now depends on coffeescript directly and is compiled when its require()'ed.
 - Ops are stored with source:client.id now instead of using the socketio id
 - Added [node-browserchannel](https://github.com/josephg/node-browserchannel) support in the server
+- Rewrote the demo page
 
 
 ## Version 0.4.0 -> 0.4.1
