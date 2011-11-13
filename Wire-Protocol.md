@@ -43,9 +43,44 @@ When a document is first created, it has:
 RESTful web protocol
 ====================
 
-Every document can be accessed through a RESTful interface, usually at `/doc/DOCNAME`.
+Documents can be accessed through a RESTful interface at `/doc/DOCNAME`. The RESTful interface doesn't support live streaming of operations, but you can do everything else with it.
 
-> **DOCUMENT ME**
+The RESTful frontend can be disabled by setting `rest:null` in the options. The sharejs client javascript *does not use the REST protocol*.
+
+The server uses standard HTTP error codes to respond:
+
+- **200** if the operation succeeds
+- **403** if the auth function rejects the operation
+- **404** if the requested document does not exist
+- **400** for all other errors
+
+### Create a document
+
+> PUT /doc/DOCNAME
+
+This creates the named document. The body should be `{"type":"TYPE"}` (`text` or `json`).
+
+### Get a document snapshot
+
+> GET /doc/DOCNAME
+
+Gets the named document. The document snapshot is returned in the body of the HTTP response.
+
+- **Text documents** are returned in the body of the HTTP response and have `Content-Type: text/plain`
+- **JSON documents** have `Content-Type: application/JSON`
+
+The document also has the following headers set:
+
+- `X-OT-Type`: The type of the document (Usually 'text' or 'json')
+- `X-OT-Version`: The version of the document. (Counted from 0 when the document is created)
+
+### Submit an operation
+
+> POST /doc/DOCNAME?v=VERSION
+
+Submit an operation to the document. The body contains the operation encoded as JSON (eg `[{"p":2,"i":"hi there"}]` to insert text at position 2.
+
+The version is specified either as a GET parameter (`?v=VERSION`) or using a `X-OT-Version: VERSION` header.
 
 
 SocketIO Protocol
