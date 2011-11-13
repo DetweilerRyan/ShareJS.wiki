@@ -29,7 +29,7 @@ This change also affects the (undocumented) server APIs. **Update your code!**
 - Rewrote the [demo page](http://sharejs.org/demos.html)
 - Giant refactor / rewrite of the server code
 - The model is now an event emitter. You can do `model.on 'create', (docName) -> ...` to initialize documents with data.
-
+- Added docs for the restful web frontend
 
 ## Version 0.4.0 -> 0.4.1
 
