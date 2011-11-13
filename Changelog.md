@@ -18,7 +18,7 @@ client.open('hello', 'text', function(error, doc) {
 This change also affects the (undocumented) server APIs. **Update your code!**
 
 - Renamed the 'listen' auth request to 'open'.
-- Put a caching layer around the database, which reduces the number of database queries by a factor of 3-4.
+- Put a caching layer around the database, which reduces the number of database queries by a factor of 3-4x.
 - CouchDB support! (Thanks @maxogden)
 - JSON OT has a nice new [API](https://github.com/josephg/ShareJS/wiki/JSON-Client-API)! (Thanks @nornagon)
 - For consistency with nodejs, made all callback functions all pass an error as the first callback argument.
@@ -26,7 +26,9 @@ This change also affects the (undocumented) server APIs. **Update your code!**
 - Removed the need to compile the server. The project now depends on coffeescript directly and is compiled when its require()'ed.
 - Ops are stored with source:client.id now instead of using the socketio id
 - Added [node-browserchannel](https://github.com/josephg/node-browserchannel) support in the server
-- Rewrote the demo page
+- Rewrote the [demo page](http://sharejs.org/demos.html)
+- Giant refactor / rewrite of the server code
+- The model is now an event emitter. You can do `model.on 'create', (docName) -> ...` to initialize documents with data.
 
 
 ## Version 0.4.0 -> 0.4.1
