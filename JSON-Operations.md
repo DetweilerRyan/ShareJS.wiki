@@ -125,7 +125,7 @@ Usage:
 
 Inserts, deletes, or replaces the element at `PATH`.
 
-The last element in the path specifies an index in the list where elements will be deleted, inserted or replaced. The index must be valid (0 >= _new index_ >= _list length_). The indexes of existing list elements may change when new list elements are added or removed.
+The last element in the path specifies an index in the list where elements will be deleted, inserted or replaced. The index must be valid (0 <= _new index_ <= _list length_). The indexes of existing list elements may change when new list elements are added or removed.
 
 The replace operation:
 
