@@ -25,7 +25,7 @@ Documents
 
 ShareJS is a key-value store mapping a document's name to a versioned document. Documents must be created before they can be used. Each document has a _version_, a _type_ and a _snapshot_.
 
-The document's _type_ specifies a set of functions for interpretting and manipulating operations. You must set a document's type when it is created. After a document's type is set, it cannot be changed. Each type has a unique string name -- for example, the plain text type is called `'text'` and the JSON type is called `'json'`. More types will be added in time - in particular rich text and JSON. For details of how types work, see [Types](Types).
+The document's _type_ specifies a set of functions for interpretting and manipulating operations. You must set a document's type when it is created. After a document's type is set, it cannot be changed. Each type has a unique string name -- for example, the plain text type is called `'text'` and the JSON type is called `'json'`. More types will be added in time - in particular rich text. For details of how types work, see [Types](Types).
 
 Document _versions_ start at 0. The version is incremented each time an operation is applied.
 
