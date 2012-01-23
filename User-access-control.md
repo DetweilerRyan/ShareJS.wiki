@@ -1,5 +1,3 @@
-> **New in 0.4!**
-
 When you create a server, you can specify an `auth(client, action)` method. This method will be called anytime a user tries to do anything, and you can choose whether to accept or reject the attempted action.
 
 The auth method is specified in the options object when a server is created:
