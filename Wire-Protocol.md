@@ -1,12 +1,13 @@
 Wire protocol
 =============
 
-> Protocol version 1 - This protocol is used by ShareJS 0.4.
+> Protocol version 2 - This protocol is used by ShareJS 0.5.
 
-ShareJS has two wire protocols you can use to create, view and edit documents. These are:
+ShareJS has three wire protocols you can use to create, view and edit documents. These are:
 
 - REST frontend
-- [Socket.IO](http://socket.io/) frontend
+- [Socket.IO](http://socket.io/) frontend. The socket.io frontend currently only supports v1 of this protocol.
+- [BrowserChannel](https://github.com/josephg/node-browserchannel) frontend.
 
 The RESTful protocol is simpler to use, but does not support live streaming operations.
 
@@ -25,7 +26,7 @@ Documents
 
 ShareJS is a key-value store mapping a document's name to a versioned document. Documents must be created before they can be used. Each document has a _version_, a _type_ and a _snapshot_.
 
-The document's _type_ specifies a set of functions for interpretting and manipulating operations. You must set a document's type when it is created. After a document's type is set, it cannot be changed. Each type has a unique string name -- for example, the plain text type is called `'text'` and the JSON type is called `'json'`. More types will be added in time - in particular rich text. For details of how types work, see [Types](Types).
+The document's _type_ specifies a set of functions for interpreting and manipulating operations. You must set a document's type when it is created. After a document's type is set, it cannot be changed. Each type has a unique string name -- for example, the plain text type is called `'text'` and the JSON type is called `'json'`. More types will be added in time - in particular rich text. For details of how types work, see [Types](Types).
 
 Document _versions_ start at 0. The version is incremented each time an operation is applied.
 
@@ -83,28 +84,30 @@ Submit an operation to the document. The body contains the operation encoded as 
 The version is specified either as a GET parameter (`?v=VERSION`) or using a `X-OT-Version: VERSION` header.
 
 
-SocketIO Protocol
-=================
+Streaming Protocol (Socket.io and BrowserChannel)
+=================================================
 
-The streaming protocol uses JSON messages sent over a standard [Socket.io](http://socket.io/) connection. A single socket.io connection can be used for many documents at the same time.
+The streaming protocol uses JSON messages sent over a standard [Socket.io](http://socket.io/) or [BrowserChannel](https://github.com/josephg/node-browserchannel) connection. A single connection can be used to edit many documents at the same time.
 
 Here is an example of a normal client and server interaction:
 
-    (1) C: {doc:'holiday', open:true, create:true, type:'text', snapshot:null}
-    (2) S: {doc:'holiday', open;true, create:true, v:0}
-    (3) C: {v:0, op:[{i:'Hi!', p:0}]}
-    (4) S: {v:0}
-    (5) C: {v:1, op:[{i:' there', p:2}]}
-    (6) S: {v:1, op:[{i:'Oh, ', p:0}], meta:{...}}
-    (7) S: {v:2}
+    (1) S: {auth:'90b657dc1498061fb7b974740c21395d'}
+    (2) C: {doc:'holiday', open:true, create:true, type:'text', snapshot:null}
+    (3) S: {doc:'holiday', open;true, create:true, v:0}
+    (4) C: {v:0, op:[{i:'Hi!', p:0}]}
+    (5) S: {v:0}
+    (6) C: {v:1, op:[{i:' there', p:2}]}
+    (7) S: {v:1, op:[{i:'Oh, ', p:0}], meta:{...}}
+    (8) S: {v:2}
 
-1. Open the 'holiday' document. (Documents must be open in order to receive ops sent by other clients.) Create the document if it doesn't exist with `type:'text'`. If it already exists, send a snapshot.
-2. The 'holiday' document has been opened at version 0. It was created by (1). The type and snapshot are not included because they can be inferred from the context.
-3. Apply an op to the holiday document. (`doc:'holiday'` is inferred because that was the last doc the client named). The op is `[{i:'Hi!', p:0}]` which inserts `'Hi!'` at position 0 (the start of the document).
-4. The op was applied at version 0. The document is now at version 1.
-5. The client sends another op on the document.
-6. The server tells the client that somebody else has sent an op at version 1 which inserted 'Oh, ' at the start of the document.
-7. The server confirms that it received the client's op. The op was applied at version 2. In order to apply at version 2, the op must have been _transformed_ by the `v:1` op. In this case, the transformed operation would have been `[{i:' there', p:5}]`. The document is now at version 3 and has contents 'Oh, Hi there!'
+1. The server sends the client its authenticated session ID once the client connects and is accepted by [user access control](https://github.com/josephg/ShareJS/wiki/User-access-control). This ID is sent regardless of whether or not you use an auth function.
+2. Open the 'holiday' document. (Documents must be open in order to receive ops sent by other clients.) Create the document if it doesn't exist with `type:'text'`. If it already exists, send a snapshot.
+3. The 'holiday' document has been opened at version 0. It was created by (1). The type and snapshot are not included because they can be inferred from the context.
+4. Apply an op to the holiday document. (`doc:'holiday'` is inferred because that was the last doc the client named). The op is `[{i:'Hi!', p:0}]` which inserts `'Hi!'` at position 0 (the start of the document).
+5. The op was applied at version 0. The document is now at version 1.
+6. The client sends another op on the document.
+7. The server tells the client that somebody else has sent an op at version 1 which inserted 'Oh, ' at the start of the document.
+8. The server confirms that it received the client's op. The op was applied at version 2. In order to apply at version 2, the op must have been _transformed_ by the `v:1` op. In this case, the transformed operation would have been `[{i:' there', p:5}]`. The document is now at version 3 and has contents 'Oh, Hi there!'
 
 After this has taken place, another client connects and requests a document snapshot:
 
@@ -118,13 +121,32 @@ After this has taken place, another client connects and requests a document snap
 Spec
 ----
 
-Each message in the socket.io protocol is a JSON object. Messages are interpreted based on which fields they contain.
+Each message is a JSON object. Messages are interpreted based on which fields they contain.
 
 Each message refers to a particular ShareJS document. Regardless of message type, the relevant document is specified using a `doc:DOCNAME` field. Both the server and client can leave this field out of a message if the message refers to the same document as the previous message.
 
 In the example above, once the client sent doc:'holiday', the client no longer needed to specify the document name as all subsequent messages the client sends refer to doc:'holiday'. The same is true for the server (though the server still needs to send doc:'holiday' in its first message).
 
 These are all the different messages the client & server can send to each other:
+
+### Authenticated
+
+> New in 0.5!
+
+Server:
+
+    {auth:"<random ID>"}
+
+or
+
+    {auth:null, error:'forbidden'}
+
+This message is sent by the server when a client connects. It contains a single field containing the client's session ID.
+
+If a custom [auth function](https://github.com/josephg/ShareJS/wiki/User-access-control) is used, the connection attempt can be rejected. In this case, the server responds with `auth:null` and disconnects the client's session. The client should not reconnect.
+
+The client should store its session ID.
+
 
 ### Create a document
 
@@ -137,6 +159,7 @@ Client:
 Server response:
 
     {doc:DOCNAME, create:true}
+
 or
 
     {doc:DOCNAME, create:false}
@@ -236,7 +259,7 @@ Close a document. No more operations will be sent to the client.
 
 Client:
 
-    {doc:DOCNAME, v:VERSION, op:OP, <meta:META>}
+    {doc:DOCNAME, v:VERSION, op:OP, <meta:META>, <dupIfSource:[ids]>}
 
 Server response:
 
@@ -259,3 +282,5 @@ If multiple clients send operations at the same time, they are applied in the or
 For text documents, operations are a list of operation components. Each component either inserts or deletes text at a particular location in the document. For example, this inserts 'hi' at position 50 in the document: `[{i:'hi', p:50}]` and this deletes it again: `[{d:'hi', p:50}]`.
 
 Refer to (**not written yet**) documentation on the op type for specifics on what valid operations look like.
+
+The `dupIfSource` field is used to prevent an op from being submitted multiple times. If a client is disconnected while it has an operation in-flight, it doesn't know whether or not the server received the operation. When it reconnects and resends the op, its previous session ID is added to the op. The server will detect the duplicate operation and reject it if necessary. (`error: 'Op already submitted'`)
