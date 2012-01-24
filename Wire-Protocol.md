@@ -93,7 +93,7 @@ Here is an example of a normal client and server interaction:
 
     (1) S: {auth:'90b657dc1498061fb7b974740c21395d'}
     (2) C: {doc:'holiday', open:true, create:true, type:'text', snapshot:null}
-    (3) S: {doc:'holiday', open:true, create:true, v:0}
+    (3) S: {doc:'holiday', open:true, create:true, v:0, meta:{creator:'Sam', creationTime:1327379131999}}
     (4) C: {v:0, op:[{i:'Hi!', p:0}]}
     (5) S: {v:0}
     (6) C: {v:1, op:[{i:' there', p:2}]}
@@ -158,14 +158,16 @@ Client:
 
 Server response:
 
-    {doc:DOCNAME, create:true}
+    {doc:DOCNAME, create:true, meta:{creator:'Sam', creationTime:1327379132000}}
 
 or
 
     {doc:DOCNAME, create:false}
 
 
-Create a document with the specified type and optional metadata. The document will only be created if it does not already exist. This operation will never destroy data.
+Create a document with the specified type. The document will only be created if it does not already exist. This operation will never destroy data.
+
+Client supplied metadata is currently ignored. The server will set the initial document metadata using the agent's `name` field and unix time. The creator is set using `agent.name`, which can be set by setting the server's auth function.
 
 
 ### Request a document snapshot
