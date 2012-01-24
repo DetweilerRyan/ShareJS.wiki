@@ -93,7 +93,7 @@ Here is an example of a normal client and server interaction:
 
     (1) S: {auth:'90b657dc1498061fb7b974740c21395d'}
     (2) C: {doc:'holiday', open:true, create:true, type:'text', snapshot:null}
-    (3) S: {doc:'holiday', open;true, create:true, v:0}
+    (3) S: {doc:'holiday', open:true, create:true, v:0}
     (4) C: {v:0, op:[{i:'Hi!', p:0}]}
     (5) S: {v:0}
     (6) C: {v:1, op:[{i:' there', p:2}]}
