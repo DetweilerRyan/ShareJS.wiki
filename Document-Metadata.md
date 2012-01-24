@@ -12,11 +12,13 @@ A document will consist of:
 - **Snapshot**: The current document contents
 - **Meta**: *(NEW)* An object containing misc data about the document:
   - Arbitrary user data, set when an object is created. Editable by the server only.
-  - **Creation time**
-  - **Last modified time**: This is updated automatically on each client each time it sees a document operation
-  - **Session data**: An object with an entry for every client that is currently connected. Map clientIds to:
-      - **Username** (optional)
-      - **Cursor position** (type dependant)
+  - **creator**: Name of the user agent which created the document, if the user agent has `agent.name` set.
+  - **creationTime**: Time the document was created
+  - **contributors**: List of users which have ever edited the document.
+  - **lastModifiedTime**: This is updated automatically on each client each time it sees a document operation
+  - **sessions**: An object with an entry for every agent that is currently connected. Map agent.sessionId to:
+      - **name** (optional, filled in by agent.name)
+      - **Cursor position(s)** (type dependant)
       - **Connection time** maybe?
       - Any other user data. This can be filled in by the auth function when a client connects. (And maybe clients should be able to edit this as well?)
 
