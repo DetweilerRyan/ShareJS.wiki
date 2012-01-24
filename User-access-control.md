@@ -23,7 +23,7 @@ server.listen 8000
 - `connectTime`: A Date which says when the session was established
 - `remoteAddress`: The IP or hostname of the client
 
-The client object is kept for as long as the client stays connected. ... So, you can cache your own custom data in the client object. For example, you could look up a user's session ID from their cookie in the http headers. Use the session ID to look up their username, and then put that in the client object.
+The client object is kept for as long as the client stays connected. ... So, you can cache your own custom data in the client object. For example, you could look up a user's session cookie in the http headers. Look that up in your application's database, then put their username in the client object.
 
 `action` is an object which represents what the user is trying to do.
 
