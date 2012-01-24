@@ -1,12 +1,14 @@
 When you create a server, you can specify an `auth(client, action)` method. This method will be called anytime a user tries to do anything, and you can choose whether to accept or reject the attempted action.
 
+The auth method gets access to the user agent, which is a persistant object assigned to each user for the duration of their session.
+
 The auth method is specified in the options object when a server is created:
 
 ```coffeescript
 options =
   db:
     type:'memory'
-  auth: (client, action) ->
+  auth: (agent, action) ->
     action.accept()
 
 server = connect(...)
@@ -16,14 +18,15 @@ server.listen 8000
 
 ---
 
-`client` is an object which is associated with a unique client connection. The client object has the following fields:
+`agent` is an object which is uniquely associated with the client connection. The user agent object has the following fields:
 
 - `headers`: Dictionary of the client's HTTP headers. This is set when the client initially connects and is not updated. Header names are lowercase.
-- `id`: A random string associated with the client session.
+- `sessionId`: A random string associated with the client session.
 - `connectTime`: A Date which says when the session was established
 - `remoteAddress`: The IP or hostname of the client
+- `name`: The user's name or identifier. Defaults to `null`. **You should set this when a client connects.**
 
-The client object is kept for as long as the client stays connected. ... So, you can cache your own custom data in the client object. For example, you could look up a user's session cookie in the http headers. Look that up in your application's database, then put their username in the client object.
+The user agent object is kept for as long as the corresponding client stays connected. As a result, you can cache your own custom data in the object. For example, you could fetch a user's session cookie in the http headers. Look that up in your session database, then put their actual username in the client object.
 
 `action` is an object which represents what the user is trying to do.
 
@@ -40,7 +43,7 @@ Other fields:
 
 **Name** | **Type** | **Other fields** | **Description**
 -----|------|--------------|------------
-`connect` | `connect` | - | A client is trying to connect. All the interesting information is in the client object. All clients will generate a `connect` request, even when their connection is not persistant.
+`connect` | `connect` | - | A client is trying to connect. All the interesting information is in the user agent object. All clients will generate a `connect` request, even when their connection is not persistant.
 `create` | `create` | `docName`, `docType`, `meta` | Create a new document
 `get snapshot` | `read` | `docName` | Get a document snapshot
 `get ops` | `read` | `docName`, `start`, `end` | Get historical operations from `start` to `end` on the document. If `end` is null, the client is requesting all ops.
