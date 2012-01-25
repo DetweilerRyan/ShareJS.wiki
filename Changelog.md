@@ -6,7 +6,10 @@
   - It now uses browserchannel.
   - Changed `connection.on('connect')` to `connection.on('ok')`.
   - Added automatic reconnection and resyncing to the client code
-- Made some changes to the wire protocol
+  - New bugs!
+  - By default listening URL is browserchannel's default of `/channel` instead of `/sjs`. I might change this back; I'm not sure.
+- The socket.io frontend is turned off by default
+- Changes to the wire protocol
   - Added duplicate op detection
   - Added auth message, which tells the client its session ID
 - Renamed `Client` to `UserAgent`
