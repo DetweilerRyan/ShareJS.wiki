@@ -1,7 +1,7 @@
 Wire protocol
 =============
 
-> Protocol version 2 - This protocol is used by ShareJS 0.5.
+> Protocol version 2 - This protocol is used by the not-yet-released ShareJS 0.5.
 
 ShareJS has three wire protocols you can use to create, view and edit documents. These are:
 
@@ -24,13 +24,15 @@ The wire protocols let clients:
 Documents
 ---------
 
-ShareJS is a key-value store mapping a document's name to a versioned document. Documents must be created before they can be used. Each document has a _version_, a _type_ and a _snapshot_.
+ShareJS is a key-value store mapping a document's name to a versioned document. Documents must be created before they can be used. Each document has a _type_, a _version_, a _snapshot_ and _metadata_.
 
 The document's _type_ specifies a set of functions for interpreting and manipulating operations. You must set a document's type when it is created. After a document's type is set, it cannot be changed. Each type has a unique string name -- for example, the plain text type is called `'text'` and the JSON type is called `'json'`. More types will be added in time - in particular rich text. For details of how types work, see [Types](Types).
 
 Document _versions_ start at 0. The version is incremented each time an operation is applied.
 
 The document's _snapshot_ is the contents of the document at some particular version. For text documents, the snapshot is a string containing the document's contents. For JSON documents, the snapshot is a JSON object.
+
+Document _metadata_ is a JSON object containing some extra information about the document, including a list of active sessions and a list of contributors. See [[Document Metadata]] for details.
 
 For example, a text document might have the snapshot `'abc'` at version 100. An _operation_ `[{i:'d', p:3}]` is applied at version 100 which inserts a `'d'` at the end of the document. After this operation is applied, the document has a snapshot at version 101 of `'abcd'`.
 
