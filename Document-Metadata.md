@@ -13,9 +13,9 @@ A document will consist of:
 - **Meta**: *(NEW)* An object containing misc data about the document:
   - Arbitrary user data, set when an object is created. Editable by the server only.
   - **creator**: Name of the user agent which created the document, if the user agent has `agent.name` set.
-  - **creationTime**: Time the document was created
+  - **ctime**: Time the document was created
+  - **mtime**: Time the last operation was applied. This is updated automatically on each client when it sees a document operation.
   - **contributors**: List of users which have ever edited the document.
-  - **lastModifiedTime**: This is updated automatically on each client each time it sees a document operation
   - **sessions**: An object with an entry for every agent that is currently connected. Map agent.sessionId to:
       - **name** (optional, filled in by agent.name)
       - **Cursor position(s)** (type dependant)
