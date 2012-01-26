@@ -31,15 +31,19 @@ Some metadata fields like last modified time and cursor positions will be update
 
 ## Metadata operations
 
-We also add a new kind of operation, a **meta operation**. I've thought about using the JSON OT type for this, but it means that if someone wants to implement the sharejs wire protocol, they have to implement JSON OT (which is really complicated). So I'm going to keep it simple.
+We also add a new kind of operation, a **meta operation**. I've thought about using the JSON OT type for this, but it means that if someone wants to implement the sharejs wire protocol, they have to implement JSON OT (which is really complicated). So I'm going to keep it simple. I'll use a simplified version of the JSON OT type.
 
 Metadata operations express changes in the metadata object. They look like this:
 
 - **Version**: Document version number on which the metadata change is based
-- **Path**: List of object keys to reach the target of the change. All path elements except the last must already exist.
+- **Path**: List of object keys to reach the target of the change. All path elements except the last must already exist. An empty path 
 - **New value**: *(optional)* JSON object which replaces whatever was at the metadata object before. If this is missing, the object is removed.
 
-Metadata gets consistency guarantees by restricting who is allowed to submit metadata changes.
+Eg:
+
+Add session 'abc123': `{v:100, p:['sessions', 'abc123'], v:{name: 'sam', ctime: 123, cursor:0}}`
+
+Metadata gets consistency guarantees by restricting which sections of the metadata document each client is allowed to access.
 
 
 ## Transforming cursor positions
