@@ -1,7 +1,7 @@
 Wire protocol
 =============
 
-> Protocol version 2 - This protocol is used by the not-yet-released ShareJS 0.5.
+> Protocol version 2 - This protocol is used by the not-yet-released ShareJS 0.5. Some of this stuff (the metadata operations) are not implemented yet.
 
 ShareJS has three wire protocols you can use to create, view and edit documents. These are:
 
@@ -160,7 +160,7 @@ Client:
 
 Server response:
 
-    {doc:DOCNAME, create:true, meta:{creator:'Sam', creationTime:1327379132000}}
+    {doc:DOCNAME, create:true, meta:{creator:'Sam', ctime:<current unix time, eg: 1327379132000>}}
 
 or
 
@@ -182,7 +182,7 @@ Client:
 
 Server response:
 
-    {doc:DOCNAME, snapshot:SNAPSHOT, v:VERSION, <type:TYPE>, <meta:{...}>}
+    {doc:DOCNAME, snapshot:SNAPSHOT, meta:{creator:'sam', ctime:..., mtime:...}, v:VERSION, <type:TYPE>}
 
 or
 
@@ -200,7 +200,7 @@ Valid error messages:
 - __'Type mismatch':__ The requested document does not have the specified type
 - __'Document does not exist':__ The requested document does not exist
 
-Snapshot requests can be combined with _open_ and _create_ requests. If a document does not exist, and a client request contains `snapshot:null, type:TYPENAME, create:true`, the document will be created by the request. In this case, the server simply responds with `create:true`. The document snapshot can be inferred based on the fact that the document is brand new.
+Snapshot requests can be combined with _open_ and _create_ requests. If a document does not exist, and a client request contains `snapshot:null, type:TYPENAME, create:true`, the document will be created by the request. In this case, the server simply responds with `create:true, meta:{...}`. The document snapshot is inferred by calling `<TYPE>.create()`.
 
 > **NOTE:** Requesting a snapshot at a specified version may be added in a future version. Add an issue in the issue tracker if this is important to you.
 
@@ -220,6 +220,7 @@ Server response:
 > Then, repeated:
 
 >     {doc:DOCNAME, v:APPLIEDVERSION, op:OPERATION, <meta:{...}>}
+>     {doc:DOCNAME, v:APPLIEDVERSION, mop:META OPERATION}
 
 or
 
