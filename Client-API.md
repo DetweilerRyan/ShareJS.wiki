@@ -92,10 +92,10 @@ If you use the `sharejs.open` API (above), connections are created for you autom
 * **new Connection()**
 
     ```javascript
-    connection = new sharejs.Connection(host, port)
+    connection = new sharejs.Connection(url)
     ```
 
-    Create a connection to a sharejs server running at the default hostname & path. Set basePath to whatever the browserchannel basepath is set to in the server (blank if you haven't changed it).
+    Create a connection to a sharejs server running at the specified `url`. See `sharejs.open()` above for more information on what the `url` should be.
 
 * **connection.open()**
 
