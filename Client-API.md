@@ -3,7 +3,7 @@ Client API
 
 > Version 0.5.0
 
-The client library lets you view and edit sharejs documents remotely using the server's socket.io frontend.
+The client library lets you view and edit sharejs documents remotely using the server's browserchannel frontend.
 
 The API lets you do the following things:
 
@@ -27,7 +27,7 @@ From node.js:
 ```javascript
 var sharejs = require('share').client;
 
-sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(error, doc) {
+sharejs.open('hello', 'text', 'http://example.com:8000/channel', function(error, doc) {
     ...
 });
 ```
@@ -35,7 +35,7 @@ sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(error, doc
 From a website hosted by the share.js server:
 
 ```html
-<script src="/socket.io/socket.io.js"></script>
+<script src="/channel/bcsocket.js"></script>
 <script src="/share/share.js"></script>
 <script>
   sharejs.open('hello', 'text', function(error, doc) {
@@ -47,10 +47,10 @@ From a website hosted by the share.js server:
 From a website hosted elsewhere:
 
 ```html
-<script src="http://example.com:8000/socket.io/socket.io.js"></script>
+<script src="http://example.com:8000/channel/bcsocket.js"></script>
 <script src="http://example.com:8000/share/share.js"></script>
 <script>
-  sharejs.open('hello', 'text', 'http://example.com:8000/sjs', function(error, doc) {
+  sharejs.open('hello', 'text', 'http://example.com:8000/channel', function(error, doc) {
       ...
   });
 </script>
@@ -76,16 +76,14 @@ From a website hosted elsewhere:
 
     The type can be specified as a string (eg, `'text'`) or an object (eg, `require('share').types.text`).
 
-    The URL is a socket.io URL. It looks like `http[s]://hostname:port/sjs`. (Note the `sjs` on the end specifies the default sharejs resource identifier. This may change in a future version.)
+    The URL is a browserchannel URL. It looks like `http[s]://hostname:port/channel`. (Note the `channel` on the end specifies the default sharejs resource identifier. This may change in a future version.)
 
-    The URL is only needed when using sharejs from a node.js app or when you're running sharejs from a different machine than the page's host. In the browser, it will default to 'PROTO://HOSTNAME:PORT/sjs'. If the default is fine, leave it out.
+    The URL is only needed when using sharejs from a node.js app or when you're running sharejs from a different machine than the page's host. In the browser, it will default to 'PROTO://HOSTNAME:PORT/channel'. If the default is fine, leave it out.
 
 
 ### Manually managed connections
 
 You only need to manually use connections if you're doing something tricky. Most people should just call `sharejs.open`.
-
-> __NOTE:__ Connections don't currently automatically reconnect when disconnected. If this is important to you, please help out :)
 
 A Connection manages a connection to a share.js server. You only need one connection to a given server no matter how many documents you have open.
 
@@ -97,7 +95,7 @@ If you use the `sharejs.open` API (above), connections are created for you autom
     connection = new sharejs.Connection(host, port)
     ```
 
-    Create a connection to a sharejs server running at the default hostname & path. Set basePath to whatever the socket.io basepath is set to in the server (blank if you haven't changed it).
+    Create a connection to a sharejs server running at the default hostname & path. Set basePath to whatever the browserchannel basepath is set to in the server (blank if you haven't changed it).
 
 * **connection.open()**
 
