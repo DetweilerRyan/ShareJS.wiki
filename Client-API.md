@@ -131,6 +131,25 @@ If you use the `sharejs.open` API (above), connections are created for you autom
 
     Disconnect from the server. Once disconnected, all documents currently open through the connection will stop sending and receiving ops. There is no reconnect.
 
+* **connection.on()**
+
+    ```javascript
+    connection.on("eventname", function(e) {
+        //Do something here, possibly with e
+    }
+    ```
+
+    The connection object emits several different events depending on the state of the connection. You can use `on()` to listen for those events and respond accordingly. The events supported (used in place of `eventname`) are:
+    
+    * **"ok"**
+       This event is triggered whenever the connection has been successfully established or re-established. At this point the server has been negotiated with, authentication (if any) has passed, and the connection is ready for use.
+
+    * **"error"**
+        This event is triggered when there is an interruption to the connection (or if the connection is not able to be established in the first place). The `e` argument passed to the callback function contains some basic details on the cause of the error. Based on testing, it seems that this event will be triggered about 30 seconds after an established connection is interrupted (e.g. because the server has gone down or the Internet connection has been severed). 
+
+    * **"connect failed"**
+        This event is triggered if the client fails to authenticate with the server. This only applies to servers where you have defined a custom authentication function. See [[User Access Control]] for more information.
+
 
 ## Documents
 
