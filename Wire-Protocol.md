@@ -95,16 +95,16 @@ Here is an example of a normal client and server interaction:
 
     (1) S: {auth:'90b657dc1498061fb7b974740c21395d'}
     (2) C: {doc:'holiday', open:true, create:true, type:'text', snapshot:null}
-    (3) S: {doc:'holiday', open:true, create:true, v:0, meta:{creator:'Sam', creationTime:1327379131999}}
+    (3) S: {doc:'holiday', open:true, create:true, v:0, meta:{creator:'Sam', ctime:1327379131999}}
     (4) C: {v:0, op:[{i:'Hi!', p:0}]}
     (5) S: {v:0}
     (6) C: {v:1, op:[{i:' there', p:2}]}
     (7) S: {v:1, op:[{i:'Oh, ', p:0}], meta:{...}}
     (8) S: {v:2}
 
-1. The server sends the client its authenticated session ID once the client connects and is accepted by [user access control](https://github.com/josephg/ShareJS/wiki/User-access-control). This ID is sent regardless of whether or not you use an auth function.
+1. The server sends the client its session ID once the client connects.
 2. Open the 'holiday' document. (Documents must be open in order to receive ops sent by other clients.) Create the document if it doesn't exist with `type:'text'`. If it already exists, send a snapshot.
-3. The 'holiday' document has been opened at version 0. It was created by (1). The type and snapshot are not included because they can be inferred from the context.
+3. The 'holiday' document has been opened at version 0. It was created by (2). The type and snapshot are not included because they can be inferred from the context. The document's metadata _is_ included. Creator: is set to the useragent.name property, if set by an auth function.
 4. Apply an op to the holiday document. (`doc:'holiday'` is inferred because that was the last doc the client named). The op is `[{i:'Hi!', p:0}]` which inserts `'Hi!'` at position 0 (the start of the document).
 5. The op was applied at version 0. The document is now at version 1.
 6. The client sends another op on the document.
@@ -160,7 +160,7 @@ Client:
 
 Server response:
 
-    {doc:DOCNAME, create:true, meta:{creator:'Sam', ctime:<current unix time, eg: 1327379132000>}}
+    {doc:DOCNAME, create:true, meta:{creator:'Sam', ctime:<unix timestamp, eg: 1327379132000>}}
 
 or
 
