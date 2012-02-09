@@ -18,9 +18,9 @@ A document will consist of:
   - **contributors**: List of users which have ever edited the document.
   - **sessions**: An object with an entry for every agent that is currently connected. Map agent.sessionId to:
       - **name** (optional, filled in by agent.name)
-      - **Cursor position(s)** (type dependant)
+      - **Cursor position(s)** (type dependant - for text it'll be a number, for JSON it'll be a path)
       - **Connection time** maybe?
-      - Any other user data. This can be filled in by the auth function when a client connects. (And maybe clients should be able to edit this as well?)
+  - Any other application-specific data. This can be filled in by the auth function when a client connects. (And maybe clients should be able to edit this as well?)
 
 Unlike the document data, metadata changes will not be persisted. Metadata changes will not bump the document's version number.
 
