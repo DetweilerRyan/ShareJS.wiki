@@ -21,7 +21,6 @@ todo.on('child op', function (path, op) {
 ```
 
 ## This API is not yet stable, and may change at any time!
-### (Also, it isn't released -- if you want to play with it, you'll need to sync to HEAD.)
 
 * **doc.at(path...)**
 
