@@ -27,7 +27,7 @@ todo.on('child op', function (path, op) {
     Returns a sub-document starting at `path`. For the document itself, use `doc.at()`.
     `doc.at` can also accept an array as its only argument.
 
-* **subdoc.get()**
+* **subdoc.get()**, **subdoc.getText()**
 
     Returns the snapshot at the subdocument.
 
@@ -67,7 +67,9 @@ todo.on('child op', function (path, op) {
     subdoc.removeListener(l)
     // doc.removeListener(l) also works.
     ```
-    
+
+* For compatibility with the text API, **subdoc.getText()** and **subdoc.getLength()** are provided, returning the current snapshot and the ``.length`` of the subdoc, respectively. Note that ``.length`` is only defined on arrays and strings.
+
 ### Events
 
 * **insert**
