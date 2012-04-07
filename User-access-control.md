@@ -1,6 +1,6 @@
 When you create a server, you can specify an `auth(client, action)` method. This method will be called anytime a user tries to do anything, and you can choose whether to accept or reject the attempted action.
 
-The auth method gets access to the user agent, which is a persistant object assigned to each user for the duration of their session.
+The auth method gets access to the user agent, which is a persistent object assigned to each user for the duration of their session.
 
 The auth method is specified in the options object when a server is created:
 
