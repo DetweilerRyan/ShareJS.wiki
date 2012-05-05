@@ -15,7 +15,7 @@ A document will consist of:
   - **creator**: Name of the user agent which created the document, if the user agent has `agent.name` set.
   - **ctime**: Time the document was created
   - **mtime**: Time the last operation was applied. This is updated automatically on each client when it sees a document operation.
-  - **contributors**: List of users which have ever edited the document.
+  - (**Removed**) _**contributors**: List of users which have ever edited the document._
   - **sessions**: An object with an entry for every agent that is currently connected. Map agent.sessionId to:
       - **name** (optional, filled in by agent.name)
       - **Cursor position(s)** (type dependant - for text it'll be a number, for JSON it'll be a path)
