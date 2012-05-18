@@ -40,7 +40,7 @@ There are two ways to run a sharejs server:
 1. Run from a node.js app:
    1. `# npm install share`
    2. apply [these changes](https://github.com/HansPinckaers/ShareJS/commit/d28778e1cac8895b97c9cb12ea06d7ea2bd6ee01) to the two files in node_modules/share/src/...
-   3. `#npm install connect@"<2.0.0"`
+   3. `# npm install connect@"<2.0.0"`
    4. Create a folder named _public_. That's where the client side stuff goes, e.g. an index.html file with the contents described further down in _Putting Share.js on your website_
    5. put the following code in a file called app.js
 
@@ -59,7 +59,7 @@ There are two ways to run a sharejs server:
             server.listen(8000, function(){
             	console.log('Server running at http://127.0.0.1:8000/');
             });
-   6. run it with `node app.js`
+   6. run it with `# node app.js`
 
 2. From the command line:
 
