@@ -256,6 +256,8 @@ For documentation on using JSON documents, see [[JSON Client API]]. All the meth
 
     See the documentation on types for more detail, as well as op specs for other types.
 
+* **doc.attach_textarea(element)**
+
 * **doc.close()**
 
         doc.close([callback])
