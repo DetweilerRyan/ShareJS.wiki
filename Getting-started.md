@@ -12,7 +12,7 @@ Installing and running
 
 Run the examples with:
 
-    # sharejs-exampleserver
+    # ./node_modules/share/bin/exampleserver
 
 ### From source
 
@@ -42,14 +42,18 @@ There are two ways to run a sharejs server:
         var connect = require('connect'),
             sharejs = require('share').server;
 
-        var server = connect(connect.logger());
-        var options = {db: {type: 'memory'}}; // See docs for options.
+        var server = connect(
+			  connect.logger(),
+			  connect.static(__dirname + '/my_html_files')
+			);
+        var options = {db: {type: 'none'}}; // See docs for options. {type: 'redis'} to enable persistance.
 
         // Attach the sharejs REST and Socket.io interfaces to the server
         sharejs.attach(server, options);
 
-        server.listen(8000);
-        console.log('Server running at http://127.0.0.1:8000/');
+        server.listen(8000, function(){
+        	console.log('Server running at http://127.0.0.1:8000/');
+        });
 
 2. From the command line:
 
@@ -58,7 +62,7 @@ There are two ways to run a sharejs server:
 
 3. If you are just mucking around, run:
 
-        # sharejs-exampleserver
+        # ./node_modules/share/bin/exampleserver
   
   This will run a simple server on port 8000, and host all the example code there. Run it and check out `http://localhost:8000/`. The server will just store everything in ram, so don't get too attached to your data.
 
