@@ -316,6 +316,13 @@ The document is a simple event emitter. Use `doc.on(event, callback)` to registe
 
     Emitted each time the document is changed either locally or remotely. The op which modified the document is passed to the callback.
 
+* **acknowledge**
+
+    ```javascript
+    doc.on('acknowledge', function(op) {})
+    ```
+
+    Emitted each time the server acknowledges a sent operation. The acknowledge op is passed to the callback. Note: it was implemented as of `7223fb6`.
 
 * **closed**
 
