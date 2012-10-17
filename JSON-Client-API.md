@@ -72,6 +72,12 @@ todo.on('child op', function (path, op) {
 
 ### Events
 
+Subscribing to an event with `subdoc.on` returns a `listener` object. Unsubscribe from the event by
+passing the `listener` returned by `subdoc.on` to `subdoc.removeListener(listener)`. Thus, to add and remove a listener to the `insert` event:
+
+    var listener = subdoc.on('insert', function (position, data) { ... });
+    subdoc.removeListener(lister);
+
 * **insert**
 
     ```javascript
