@@ -1,4 +1,4 @@
-When you create a server, you can specify an `auth(client, action)` method. This method will be called anytime a user tries to do anything, and you can choose whether to accept or reject the attempted action.
+When you create a server, you can specify an `auth(agent, action)` method. This method will be called anytime a user tries to do anything, and you can choose whether to accept or reject the attempted action.
 
 The auth method gets access to the user agent, which is a persistent object assigned to each user for the duration of their session.
 
@@ -18,6 +18,8 @@ server.listen 8000
 
 ---
 
+`agent` object
+--------------
 `agent` is an object which is uniquely associated with the client connection. The user agent object has the following fields:
 
 - `headers`: Dictionary of the client's HTTP headers. This is set when the client initially connects and is not updated. Header names are lowercase.
@@ -26,18 +28,21 @@ server.listen 8000
 - `remoteAddress`: The IP or hostname of the client
 - `name`: The user's name or identifier. Defaults to `null`. **You should set this when a client connects.**
 
-The user agent object is kept for as long as the corresponding client stays connected. As a result, you can cache your own custom data in the object. For example, you could fetch a user's session cookie in the http headers. Look that up in your session database, then put their actual username in the client object.
+The user agent object is kept for as long as the corresponding client stays connected. As a result, you can cache your own custom data in the object. For example, you could fetch a user's session cookie in the http headers. Look that up in your session database, then put their actual username in the agent object.
 
+`action` object
+---------------
 `action` is an object which represents what the user is trying to do.
 
 The most important fields of the action are `action.accept()` and `action.reject()`. Call `accept()` to allow the user's action and `reject()` to deny it.
 
-> **`auth` must always call either `accept` or `reject`!**
+> **`auth` must always call either `accept` or `reject` exactly one time!**
 
 Other fields:
 
 - `name`: The name of the action.
 - `type`: CRUD action type (`create`, `read`, `update` or `delete`. ... Or `connect`.. because I need that too.)
+- `responded`: `true` when either `accept()` or `reject() has been called, `false` until then.
 
 ### Actions
 
