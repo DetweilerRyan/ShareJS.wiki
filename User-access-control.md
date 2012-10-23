@@ -2,14 +2,27 @@ When you create a server, you can specify an `auth(agent, action)` method. This 
 
 The auth method gets access to the user agent, which is a persistent object assigned to each user for the duration of their session.
 
-The auth method is specified in the options object when a server is created:
+The auth method is specified in the options object when a server is created and can be for both **authentication** (is the user who they say they are) and **authorization** (is the user allowed to perform an action).
+
+Here is an example of that checks the authentication of a user but will not allow them to delete documents 
 
 ```coffeescript
 options =
   db:
     type:'memory'
   auth: (agent, action) ->
-    action.accept()
+    if action.type == 'connect'
+      # check user has valid authentication token
+      if agent.authentication == '1234'
+        action.accept()
+      else
+        action.reject()
+    else if action.type == 'delete'
+      # no users are allowed to delete
+      action.reject()
+    else
+      # all other actions allowed
+      action.accept()
 
 server = connect(...)
 sharejs.attach server, options
