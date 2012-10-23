@@ -63,7 +63,7 @@ From a website hosted elsewhere:
 * **open()**
 
     ```javascript
-    sharejs.open(docName, type, [url], function(error, doc){ ... })
+    sharejs.open(docName, type, [url | options], function(error, doc){ ... })
     ```
 
     Open a sharejs document with the given name and type. A handle to the document will be passed to the callback once its snapshot has been received by the server.
@@ -80,6 +80,14 @@ From a website hosted elsewhere:
 
     The URL is only needed when using sharejs from a node.js app or when you're running sharejs from a different machine than the page's host. In the browser, it will default to 'PROTO://HOSTNAME:PORT/channel'. If the default is fine, leave it out.
 
+   Instead of the URL you can pass in an options object which can contain the url (origin) and an additional authentication option
+```javascript
+// Both origin and authentication are optional
+options = {
+  origin: 'http://hostname:port/channel',
+  authentication: '123456789'
+}
+```
 
 ### Manually managed connections
 
