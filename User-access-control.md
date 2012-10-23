@@ -22,6 +22,7 @@ server.listen 8000
 --------------
 `agent` is an object which is uniquely associated with the client connection. The user agent object has the following fields:
 
+- `authentication`: String or object which is sent when the client connects, use this for authentication tokens.
 - `headers`: Dictionary of the client's HTTP headers. This is set when the client initially connects and is not updated. Header names are lowercase.
 - `sessionId`: A random string associated with the client session.
 - `connectTime`: A Date which says when the session was established
