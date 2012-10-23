@@ -29,6 +29,16 @@ sharejs.attach server, options
 server.listen 8000
 ```
 
+On the client you code might look like this
+```coffeescript
+sharejs.open 'hello', 'text', {
+  authentication: '1234' # this can be a string or an object
+}, (error, doc) -> 
+  if error
+    # handle error
+  else 
+    # use doc
+```
 ---
 
 `agent` object
