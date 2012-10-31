@@ -1,12 +1,11 @@
 Wire protocol
 =============
 
-> Protocol version 2 - This protocol is used by the not-yet-released ShareJS 0.5. Some of this stuff (the metadata operations) are not implemented yet.
+> Protocol version 2. Some of this stuff (the metadata operations) are not implemented yet.
 
 ShareJS has three wire protocols you can use to create, view and edit documents. These are:
 
 - REST frontend
-- [Socket.IO](http://socket.io/) frontend. The socket.io frontend currently only supports v1 of this protocol.
 - [BrowserChannel](https://github.com/josephg/node-browserchannel) frontend.
 
 The RESTful protocol is simpler to use, but does not support live streaming operations.
