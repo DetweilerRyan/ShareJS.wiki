@@ -13,7 +13,6 @@ In order to follow along in this tutorial, you need to have
 [coffeescript](http://coffeescript.org/)  installed on your computer. A basic
 familiarity with both is helpful.
 
-If you find anything confusing or incomplete, please email me (dgreisen@gmail.com) and I'll clarify/add anything necessary. You can get the code that results from this tutorial from [[https://github.com/dgreisen/ShareJS-Tutorials]].
 
 Directory and Dependency Setup
 ------------------------------
@@ -43,7 +42,7 @@ From the command line:
 	> cd ./node_modules/share
 	> npm install redis
 	> cd ../..
-	
+
 Next we create a Cakefile to make our development lives much easier. In
 `./Cakefile`:
 
@@ -74,7 +73,7 @@ server. In `./src/index.coffee`:
 	# import the Connect middleware (http://www.senchalabs.org/connect/)
 	connect = require('connect')
 
-	# create a Connect
+	# create a Connect server
 	server = connect.createServer()
 	# attach a static file server that serves files from our static directory
 	server.use(connect['static'](__dirname + "/../static"))
@@ -96,8 +95,10 @@ Next, we create a simple html file for our server to serve. In
 		</body>
 	</html>
 
-Now we can start our server and visit the page we just created. From the 
-command line start our compiled server: `node ./lib/index.js`, then in our
+Now we can start our server and visit the page we just created. If you ran the
+command `cake watch` then our server was automatically compiled. If you didn't,
+then you need to run `cake build` to build to javascript files in `./lib`. From
+the command line start our compiled server: `node ./lib/index.js`, then in our
 browser go to `127.0.0.1:5000` to see our very basic page.
 
 Add the ShareJS Server
@@ -202,5 +203,5 @@ because the `textarea.js` file added the `attach_textarea` function to the doc. 
 adds dom event listeners and document listeners needed to keep everything in sync. I encourage
 you to read the source code of this function to get a good idea of how to the internals work.
 
-We're done! Start the node server, and navigate to your index.html in two different web browsers.
-When you type in one, you will see the changes in both.
+We're done! start the node server, and navigate to your index.html in two different web browsers.
+When you type in one, you will see the changes in both. 
