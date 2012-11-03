@@ -106,33 +106,31 @@ Add the ShareJS Server
 Incredibly simple, just add the ShareJS dependency and bind the ShareJS server to
 our connect server
 
-	# import the Connect middleware (http://www.senchalabs.org/connect/)
-	connect = require('connect')
+<pre>
+# import the Connect middleware (http://www.senchalabs.org/connect/)
+connect = require('connect')
 
-	# << NEW >>
-	# import the ShareJS server
-	ShareJS = require('share').server	
+<b># import the ShareJS server
+ShareJS = require('share').server	
 
-	# create a settings object for our ShareJS server
-	ShareJSOpts =
-		browserChannel:		# set pluggable transport to BrowserChannel
-			cors: "*"
-		db: "none"			# no persistence
-	# << /NEW >>
+# create a settings object for our ShareJS server
+ShareJSOpts =
+	browserChannel:		# set pluggable transport to BrowserChannel
+		cors: "*"
+	db: "none"			# no persistence</b>
 
-	# create a Connect server
-	server = connect.createServer()
-	# attach a static file server that serves files from our static directory
-	server.use(connect['static'](__dirname + "/../static"))
+# create a Connect server
+server = connect.createServer()
+# attach a static file server that serves files from our static directory
+server.use(connect['static'](__dirname + "/../static"))
 
-	# << NEW >>
-	# create a ShareJS server and bind to Connect server
-	ShareJS.attach(server, ShareJSOpts);
-	# << /NEW >>
+<b># create a ShareJS server and bind to Connect server
+ShareJS.attach(server, ShareJSOpts);</b>
 
-	# set our server port and start the server
-	port = 5000
-	server.listen(port, () -> console.log("Listening on " + port))
+# set our server port and start the server
+port = 5000
+server.listen(port, () -> console.log("Listening on " + port))
+</pre>
 
 ShareJS has a pluggable tranport infrastructure. That means that it can communicate
 with the client over several different protocols. It also has pluggable persistence.
