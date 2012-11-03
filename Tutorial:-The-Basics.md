@@ -13,6 +13,7 @@ In order to follow along in this tutorial, you need to have
 [coffeescript](http://coffeescript.org/)  installed on your computer. A basic
 familiarity with both is helpful.
 
+If you find anything confusing or incomplete, please email me (dgreisen@gmail.com) and I'll clarify/add anything necessary. You can get the code that results from this tutorial from [[https://github.com/dgreisen/ShareJS-Tutorials]].
 
 Directory and Dependency Setup
 ------------------------------
