@@ -275,8 +275,8 @@ For documentation on using JSON documents, see [[JSON Client API]]. All the meth
 
 ### Events
 
-The document is a simple event emitter. Use `doc.on(event, callback)` to register callbacks and `doc.removeListener(event, callback)` to remove them.
-
+The document is a simple event emitter. Use `doc.on(event, callback)` to register callbacks and `doc.removeListener(event, callback)` to remove them. Callbacks are called with the `doc` as context.
+That is, within a callback, you can refer to `doc` with the `this` keyword.
 
 * **insert**
 
