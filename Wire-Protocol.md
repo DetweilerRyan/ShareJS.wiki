@@ -240,6 +240,7 @@ Valid error messages:
 
 - __'Type mismatch':__ The requested document does not have the specified type
 - __'Document does not exist':__ The requested document does not exist
+- __'Document already open':__ The requested document has already been opened by this client
 
 > **NOTE:** You can use this as a ghetto way to get the history of a document. Its kind of awful - I'll add a special API for getting historical operations later. You can make this happen sooner by filing a ticket.
 
