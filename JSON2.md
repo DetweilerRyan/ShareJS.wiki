@@ -13,7 +13,7 @@ With that in mind, here are the operations available in JSON2:
 In the following, `k(path)` refers to the final element of the path (`k([1,2,'a']) == 'a'`) and `e(path)` refers to the list containing all but the final elements of `path` (`e([1,2,'a']) == [1,2]`).
 
 <table><tr><th>op</th><th>function</th></tr>
-<tr><td><code>{i:o, at:[path]}</code></td><td>inserts <code>o</code> at <code>[path]</code>. If <code>[path]</code> refers to a list, <code>o</code> will be inserted at position <code>k([path])</code> in the list. If <code>[path]</code> refers to an object, the key <code>k([path])</code> of the object will be set to <code>o</code>.</td></tr>
+<tr><td><code>{i:o, at:[path]}</code></td><td>inserts <code>o</code> at <code>[path]</code>. If <code>[path]</code> refers to a list, <code>o</code> will be inserted at position <code>k([path])</code> in the list. If <code>[path]</code> refers to an object, the key <code>k([path])</code> of the object at <code>e([path])</code> will be set to <code>o</code>.</td></tr>
 <tr><td><code>{d:[path]}</code></td><td>removes the object at <code>[path]</code>.</td></tr>
 <tr><td><code>{x:o, at:[path]}</code></td><td>replaces the object at <code>[path]</code> with <code>o</code>.</td></tr>
 <tr><td><code>{m:[old], to:[new]}</code></td><td>moves the object at <code>[old]</code> to <code>[new]</code>. The object may now be found at <code>[new]</code>.</td></tr>
