@@ -1,1 +1,1 @@
-The server API is unstable, and hence currently undocumented. This will change when 0.5.0 goes live.
+Fill me out based on `src/server/model.coffee`
