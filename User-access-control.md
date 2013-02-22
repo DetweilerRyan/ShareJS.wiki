@@ -70,7 +70,7 @@ Other fields:
 
 - `name`: The name of the action.
 - `type`: CRUD action type (`create`, `read`, `update` or `delete`. ... Or `connect`.. because I need that too.)
-- `responded`: `true` when either `accept()` or `reject() has been called, `false` until then.
+- `responded`: `true` when either `accept()` or `reject()` has been called, `false` until then.
 
 ### Actions
 
