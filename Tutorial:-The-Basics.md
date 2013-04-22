@@ -117,7 +117,7 @@ ShareJS = require('share').server
 ShareJSOpts =
 	browserChannel:		# set pluggable transport to BrowserChannel
 		cors: "*"
-	db:     {type: "none" } # no persistence</b>
+	db: {type: "none" } # no persistence</b>
 
 # create a Connect server
 server = connect.createServer()
