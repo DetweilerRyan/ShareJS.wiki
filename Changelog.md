@@ -1,4 +1,56 @@
-## Version 0.5.0pre ->
+## Version 0.7 alpha
+
+**Its all new code** That means, new bugs, new APIs across the whole stack. [Watch a video with the new features](http://www.youtube.com/watch?v=uDzME15UxVM).
+
+- Documents are now namespaced by collection
+- Create and delete are now document operations, and documents all implicitly exist at version 0. Generally your 'version 0 op' will create the document (which gives it a type). Subsequent ops edit the document.
+- Due to popular demand, documents can be created with data.
+- Types no longer guarantee that `apply` preserves the old document object. This is good for performance, but bad for lots of other reasons.
+
+- Type APIs have been redesigned. Call `ctx = doc.createContext()` for an editing context, then `ctx.insert()`, `ctx.remove()`, etc to edit the document via the context. Contexts route operations to each other correctly, so you can now have a document bound to multiple different elements on a page.
+- Text API 'delete' callback tells you the position and length, not the position and deleted text.
+- `on 'remoteop'` and `on 'changed'` document events have been replaced with `on 'op'`. It is called with `(op, context)`. By default, context is truthy for local edits and false for remote edits.
+- Added an `on 'before op'` emitter to allow the inspection of snapshots before operations edit them.
+- You can't submit ops in the `on 'op'` callback. Do it in a `on 'after op'` callback.
+
+- Connections aren't assumed, and aren't provided by default. Check the examples.
+- The client no longer caches all operations its ever seen. This means you can't submit an op on the client at an old version - which was a feature I don't think anybody anywhere was using.
+
+- Microevent is no longer chainable (foo.on('hi', function(){}).on(…).emit('hi') ) in order to make it compatible with NodeJS's event emitter API.
+
+- Documents are editable before they have a snapshot. This allows you to create new documents and set their content without consulting the server.
+- Documents can submit operations to the server while unsubscribed. The document will be brought up to date as each operation is sent to the server.
+- Queries have been added. You can make a fetch query or a subscribed query. Fetch queries basically just forward a mongo (or whatever) query to the database. Subscribe queries re-poll as data is edited. Take a look at the list example, which is being fleshed out at project [godbox](https://github.com/share/godbox).
+
+- All of ShareJS has been rewritten in javascript.
+
+- ShareJS's live backend has been moved to [livedb](https://github.com/share/livedb). All the database bindings should move there.
+
+
+
+
+## Version 0.6.1 -> 0.6.2
+
+- Moved to MIT license
+- Fixed `this` binding and added `once` to microevent
+- Fixed bugs (@joshuapurcell)
+- Removed socket.io support. Stop using it.
+
+
+## Version 0.6.0 -> 0.6.1
+
+- Fixed some bugs (thanks @wmertens, @themgt, @rissem)
+
+
+## Version 0.5.0 -> 0.6.0
+
+- Added reconnect support for websockets and sockjs (thanks @dcolens)
+- Moved to ShellJS for build (Thanks @wmertens)
+- Etherpad support! (Thanks @jucovschi)
+- Fixed bugs in MySQL and redis backends (Thanks @livelily and @mluto)
+
+
+## Version 0.5.0pre -> 0.5.0
 
 - Added postgresql support (Thanks @nullobject, @collin, and anyone I'm forgetting)
 - Added authenticated redis database parameters (thanks @thegoleffect)
