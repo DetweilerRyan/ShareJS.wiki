@@ -3,6 +3,8 @@
 ## Using ShareJS
 
 - [[Changelog]]
+
+### 0.6.x
 - [[Getting started]]
 - [[Client API]]
 - [[JSON Client API]]
@@ -10,8 +12,13 @@
 - [[User access control]]
 - [[Tutorials]]
 
+### 0.7 alpha
+
 ## Protocols
 
+### 0.6.x
 - [[JSON Operations]]
 - [[Text Operations]]
 - [[Wire protocol]]
+
+### 0.7 alpha
