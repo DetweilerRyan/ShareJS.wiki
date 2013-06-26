@@ -5,7 +5,7 @@
 - [[Changelog]]
 
 ### 0.6.x
-- [[Getting started]]
+- [[Getting started (0.6.x)]]
 - [[Client API]]
 - [[JSON Client API]]
 - [[Server API]]
