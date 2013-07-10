@@ -1,8 +1,11 @@
 The JSON API is an easy way to manipulate JSON documents. e.g:
 
 ```javascript
-// Create the initial structure of the document
-doc.submitOp([{p:[], od:null, oi:{todo:[]}]);
+// Create some JSON object
+var myObject = { todo: [] };
+
+// Set the structure of the document to the JSON object
+doc.set( myObject );
 
 // Get the document's JSON object
 docObject = doc.get(); // => {'todo':[]}
