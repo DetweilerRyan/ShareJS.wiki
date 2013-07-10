@@ -1,11 +1,34 @@
 The JSON API is an easy way to manipulate JSON documents. e.g:
 
 ```javascript
-doc.get() // => {'todo':[]}
-todo = doc.at('todo')
-todo.get() // => []
-todo.push('take out the garbage')
-doc.get() // => {'todo':['take out the garbage']}
+// Create the initial structure of the document
+doc.submitOp([{p:[], od:null, oi:{todo:[]}]);
+
+// Get the document's JSON object
+docObject = doc.get(); // => {'todo':[]}
+
+// Get the "todo" subdoc
+todo = doc.at('todo');
+
+// print out the "todo" subdoc
+console.log( todo.get(); ) // => []
+
+// Push a value to the "todo" subdoc
+todo.push('take out the garbage');
+
+// Print out the "todo" subdoc again
+console.log( todo.get(); ) // => ['take out the garbage']
+
+// Set the "todo" subdoc to a completely different value
+todo.set('some string value');
+
+// Print out the "todo" subdoc again
+console.log( todo.get(); ) // => 'some string value'
+
+// Get the document JSON object again
+doc.get(); // => {'todo':'some string value'}
+
+// Create event when something is inserted into the doc
 todo.on('insert', function (pos, item) {
   ...
 })
@@ -31,31 +54,31 @@ todo.on('child op', function (path, op) {
 
     Returns the snapshot at the subdocument.
 
-* **subdoc.set(value, cb)**
+* **subdoc.set(value, callback)**
 
     Sets the document at `subdoc` to `value`.
 
-* **subdoc.insert(pos, data, cb)** *(Strings and lists only)*
+* **subdoc.insert(pos, data, callback)** *(Strings and lists only)*
 
     Inserts `data` at `pos` in the string or list. The item at `pos` (and everything after it) is pushed forward.
 
-* **subdoc.del(pos, length, cb)** *(Strings only)*
+* **subdoc.del(pos, length, callback)** *(Strings only)*
 
     Deletes `length` characters starting at `pos` from the string.
 
-* **subdoc.remove(cb)**
+* **subdoc.remove(callback)**
 
     Removes the subdocument from the tree.
 
-* **subdoc.push(item, cb)** *(Lists only)*
+* **subdoc.push(item, callback)** *(Lists only)*
 
     Inserts `item` at the end of the list.
 
-* **subdoc.move(from, to, cb)** *(Lists only)*
+* **subdoc.move(from, to, callback)** *(Lists only)*
 
     Causes the item at index `from` to have the index `to`.
 
-* **subdoc.add(amount, cb)** *(Numbers only)*
+* **subdoc.add(amount, callback)** *(Numbers only)*
 
     Adds `amount` to the number.
 
