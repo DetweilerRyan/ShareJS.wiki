@@ -4,7 +4,7 @@
 
 - [[Changelog]]
 
-### 0.6.x
+### 0.6
 - [[Getting started (0.6.x)]]
 - [[Client API]]
 - [[JSON Client API]]
@@ -12,7 +12,11 @@
 - [[User access control]]
 - [[Tutorials]]
 
-### 0.7 alpha
+### 0.7
+
+> This is still unstable. The APIs will change before it becomes a stable version.
+
+- [[0.7 Status]]
 
 ## Protocols
 
