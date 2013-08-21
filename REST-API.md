@@ -151,9 +151,29 @@ You can simply PUT a document to create it if it doesn't already exist. PUT {...
 
 The response will either be 200 OK or 409 Conflict.
 
+Like DELETE, PUT commands return the applied version through the `X-OT-Version: X` header.
+
 
 ### Delete a document - DELETE /:collection/:doc
 
 You can delete a document by simply issuing a RESTful DELETE command. Deleting a document does not delete any of the document's operations - it simply sets the type to null in the backend and removes the document's snapshot. The document can be recreated after its been deleted just like any document that doesn't really exist.
 
 Just like other operations, a delete operation increments the version number.
+
+Like PUT, DELETE commands return the applied version through the `X-OT-Version: X` header.
+
+```bash
+$ curl 'http://localhost:7007/doc/users/nate'
+{"super":"good"}
+$ curl -X DELETE 'http://localhost:7007/doc/users/nate'
+OK
+$ curl -i 'http://localhost:7007/doc/users/nate'
+HTTP/1.1 404 Not Found
+X-OT-Version: 6
+Content-Type: text/plain
+Date: Wed, 21 Aug 2013 01:22:47 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+
+Document does not exist
+```
