@@ -16,6 +16,7 @@
 
 > This is still unstable. The APIs will change before it becomes a stable version.
 
+- [[REST API]]
 - [[0.7 Status]]
 
 ## Protocols
