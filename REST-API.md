@@ -144,3 +144,16 @@ $ curl -X POST -d '{"v":1,"op":[{"p":["super"],"od":"good","oi":"great"}]}' 'htt
 $ curl 'http://localhost:7007/doc/users/nate'
 {"super":"great"}
 ```
+
+### Create a document - PUT /:collection/:doc {type:TYPE, data:INITIAL DATA}
+
+You can simply PUT a document to create it if it doesn't already exist. PUT {...} is a shorthand for POST `{create:{...}}`. The version is not specified in the operation.
+
+The response will either be 200 OK or 409 Conflict.
+
+
+### Delete a document - DELETE /:collection/:doc
+
+You can delete a document by simply issuing a RESTful DELETE command. Deleting a document does not delete any of the document's operations - it simply sets the type to null in the backend and removes the document's snapshot. The document can be recreated after its been deleted just like any document that doesn't really exist.
+
+Just like other operations, a delete operation increments the version number.
