@@ -108,50 +108,16 @@ You can submit an operation to a document by POST-ing the operation to the docum
 
 Your operation should only contain one of the create/op/del fields. If you don't specify any, your operation will be a no-op, bumping the version but having no effect on the document.
 
-The server will respond with a JSON object containing:
+The server will respond with a JSON list containing all operations by which your operation was transformed, if any. It will also have the `X-OT-Version` header set containing the *applied version*, which is the version at which your operation was applied.
 
-- **v**: The *applied version*, which is the version at which your operation was applied. This is usually the version specified by your operation.
-- **ops**: This is a list containing any operation by which your operation was transformed.
+You will usually submit operations at the current document version (so, if the document is version 100, you submit an operation with v:100). And normally, the server will apply at the specified version and return an empty list. If someone else's operation reaches the server before yours does, your operation will be transformed by theirs, the applied version will be increased and their operation(s) are returned in the reply. See below for an example of this happening.
 
-Eg:
-
-Create a JSON document on the server:
-
-```bash
-$ curl -X POST -d '{"v":0,"create":{"type":"http://sharejs.org/types/JSONv0","data":{"super":"good"}}}' 'http://localhost:7007/doc/users/nate'
-{"v":0,"ops":[]}
-
-$ curl 'http://localhost:7007/doc/users/nate'
-{"super":"good"}
-```
-
-Edit it:
-
-```bash
-$ curl -X POST -d '{"v":1,"op":[{"p":["super"],"od":"good","oi":"bad"}]}' 'http://localhost:7007/doc/users/nate'
-{"v":1,"ops":[]}
-
-$ curl 'http://localhost:7007/doc/users/nate'
-{"super":"bad"}
-```
-
-If another user tried to edit the document at the same time:
-
-```bash
-$ curl -X POST -d '{"v":1,"op":[{"p":["super"],"od":"good","oi":"great"}]}' 'http://localhost:7007/doc/users/nate'
-{"v":2,"ops":[{"op":[{"p":["super"],"od":"good","oi":"bad"}],"v":1}]}
-
-$ curl 'http://localhost:7007/doc/users/nate'
-{"super":"great"}
-```
 
 ### Create a document - PUT /:collection/:doc {type:TYPE, data:INITIAL DATA}
 
 You can simply PUT a document to create it if it doesn't already exist. PUT {...} is a shorthand for POST `{create:{...}}`. The version is not specified in the operation.
 
-The response will either be 200 OK or 409 Conflict.
-
-Like DELETE, PUT commands return the applied version through the `X-OT-Version: X` header.
+The response will usually be 200 OK, and it will contain applied version through the `X-OT-Version: X` header.
 
 
 ### Delete a document - DELETE /:collection/:doc
@@ -160,18 +126,97 @@ You can delete a document by simply issuing a RESTful DELETE command. Deleting a
 
 Just like other operations, a delete operation increments the version number.
 
-Like PUT, DELETE commands return the applied version through the `X-OT-Version: X` header.
+The response will usually be 200 OK, and it will contain applied version through the `X-OT-Version: X` header.
+
+
+#### Example
+
+
+First we create a JSON document on the server:
 
 ```bash
-$ curl 'http://localhost:7007/doc/users/nate'
-{"super":"good"}
-$ curl -X DELETE 'http://localhost:7007/doc/users/nate'
+$ curl -X PUT -d '{"type":"http://sharejs.org/types/textv1","data":"hi there\n"}' 'http://localhost:7007/doc/users/jeremy'
 OK
-$ curl -i 'http://localhost:7007/doc/users/nate'
-HTTP/1.1 404 Not Found
-X-OT-Version: 6
+```
+
+This is equivalent to:
+
+```bash
+$ curl -X POST -d '{"create":"type":"http://sharejs.org/types/textv1","data":"hi there"}}'
+[]
+```
+
+The document now exists:
+
+```bash
+$ curl -i 'http://localhost:7007/doc/users/jeremy'
+HTTP/1.1 200 OK
+X-OT-Version: 1
+X-OT-Type: http://sharejs.org/types/textv1
 Content-Type: text/plain
-Date: Wed, 21 Aug 2013 01:22:47 GMT
+Date: Wed, 21 Aug 2013 19:19:35 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+
+hi there
+```
+
+Note the version (1) and the type in the headers.
+
+We can edit the document:
+
+```bash
+$ curl -i -X POST -d '{"v":1,"op":[8, " everyone!"]}' 'http://localhost:7007/doc/users/jeremy'
+HTTP/1.1 200 OK
+X-OT-Version: 1
+Content-Type: application/json
+Date: Wed, 21 Aug 2013 19:43:13 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+
+[]
+
+$ curl 'http://localhost:7007/doc/users/jeremy'
+hi there everyone!
+```
+
+Note that the *applied version* is 1 (it matches the document version *before* the operation was applied). If we checked the document version now it would be 2.
+
+Another user tried to edit the document at the same time (version 1), inserting text after the newline character:
+
+```bash
+$ curl -i -X POST -d '{"v":1,"op":[9, "Oh crap - not another Jabberwocky\n"]}' 'http://localhost:7007/doc/users/jeremy'
+HTTP/1.1 200 OK
+X-OT-Version: 2
+Content-Type: application/json
+Date: Wed, 21 Aug 2013 19:51:51 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+
+[{"op":[8," everyone!"],"v":1}]
+
+$ curl 'http://localhost:7007/doc/users/jeremy'
+hi there everyone!
+Oh crap - not another Jabberwocky
+```
+
+Their operation was transformed by ours, and appears where they intended. Their applied version was 2, not 1, and the operation their op was transformed by is returned in the response. The version of the document is now 3.
+
+Finally, we can delete the document:
+
+```bash
+$ curl -X DELETE 'http://localhost:7007/doc/users/jeremy'
+OK
+```
+
+The delete also bumps the document version, which we can see in the `X-OT-Version` header via a GET:
+
+```bash
+$ curl -i 'http://localhost:7007/doc/users/jeremy'
+HTTP/1.1 404 Not Found
+X-OT-Version: 4
+Content-Type: text/plain
+Date: Wed, 21 Aug 2013 19:58:25 GMT
 Connection: keep-alive
 Transfer-Encoding: chunked
 
