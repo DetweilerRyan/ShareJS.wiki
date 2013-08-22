@@ -11,6 +11,7 @@
 - [[Server API]]
 - [[User access control]]
 - [[Tutorials]]
+- [[Wire protocol]]
 
 ### 0.7
 
@@ -21,9 +22,5 @@
 
 ## Protocols
 
-### 0.6.x
 - [[JSON Operations]]
 - [[Text Operations]]
-- [[Wire protocol]]
-
-### 0.7 alpha
