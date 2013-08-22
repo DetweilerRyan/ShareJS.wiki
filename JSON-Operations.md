@@ -1,4 +1,4 @@
-> **Note**: [Operation reference moved here](https://github.com/share/ottypes/wiki/JSON-operations)
+### Note: [Operation reference moved here](https://github.com/share/ottypes/wiki/JSON-operations)
 
 OT for JSON allows multiple users to collaborate on arbitrary documents described by JSON. This document specifies what operations are valid and how those operations behave when multiple users are editing at the same time. If you want to know how to use JSON in ShareJS, see [[JSON Client API]].
 
