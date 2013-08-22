@@ -19,7 +19,7 @@
 
 - [[REST API]]
 - [[0.7 Status]]
-
+- [[0.7 JSON Client API]]
 ## OT Operation specifics
 
 - [JSON Operations](https://github.com/share/ottypes/wiki/JSON-operations)
