@@ -7,7 +7,7 @@
 ### 0.6
 - [[Getting started (0.6.x)]]
 - [[Client API]]
-- [[JSON Client API]]
+- [[JSON Client API (0.6.x)]]
 - [[Server API]]
 - [[User access control]]
 - [[Tutorials]]
