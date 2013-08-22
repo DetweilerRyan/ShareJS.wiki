@@ -1,1 +1,1 @@
-### [Content moved here](https://github.com/share/ottypes/wiki/Text-operations)
+### [Moved to ottypes wiki](https://github.com/share/ottypes/wiki/Text-operations)
