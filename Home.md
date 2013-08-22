@@ -20,7 +20,7 @@
 - [[REST API]]
 - [[0.7 Status]]
 
-## Protocols
+## OT Operation specifics
 
-- [[JSON Operations]]
-- [[Text Operations]]
+- [JSON Operations](https://github.com/share/ottypes/wiki/JSON-operations)
+- [Text Operations](https://github.com/share/ottypes/wiki/Text-operations)
