@@ -1,26 +1,58 @@
-Client API
-==========
+> Version 0.7 docs, and incomplete.
 
-> Version 0.5.0
+> [Client API docs for ShareJS 0.6](https://github.com/share/ShareJS/wiki/Client-API/1593f9f9a35dfd87f8552176eab9990f92fd3546)
 
-The client library lets you view and edit sharejs documents remotely using the server's browserchannel frontend.
+The client library lets you view & edit documents as well as make live queries to the database.
 
-The API lets you do the following things:
+As of 0.7, ShareJS doesn't depend on any particular stream interface. Instead it requires a websocket-style stream object. You have to create and manage the stream yourself, including reconnections. My preferred way to do this is to use [node-browserchannel](https://github.com/josephg/node-browserchannel).
 
-- Get document snapshots
-- Stream ops as they are submitted to a document
-- Submit ops
+To accept connections, the ShareJS server expects a [NodeJS 0.10 stream](http://nodejs.org/api/stream.html). Here's some example code which wraps the browserchannel API in a stream and passes it to ShareJS:
 
-The following stuff is currently unsupported:
+```javascript
+var sharejs = require('share');
+var connect = require('connect');
 
-- Getting historical operations
-- Undo
-- Listing documents
-- Deleting documents
+// This hosts share.js on http://myserver.com/share.js. See connect/express docs.
+var server = connect(connect.static(sharejs.scriptsDir));
 
+var backend = livedb.client(livedbMongo('localhost:27017/test?auto_reconnect', safe:false));
 
-Accessing the client library
-----------------------------
+// Create the sharejs server instance.
+var share = sharejs.server.createClient({backend:backend});
+
+server.use(browserChannel({webserver: server}, function(client) {
+  var stream = new Duplex({objectMode: true});
+
+  stream._write = function(chunk, encoding, callback) {
+    if (client.state !== 'closed') {
+      client.send(chunk);
+    }
+    callback();
+  };
+
+  stream._read = function() {};
+
+  stream.headers = client.headers;
+  stream.remoteAddress = stream.address;
+
+  client.on('message', function(data) {
+    stream.push(data);
+  });
+  stream.on('error', function(msg) {
+    client.stop();
+  });
+  client.on('close', function(reason) {
+    stream.emit('close');
+    stream.emit('end');
+    stream.end();
+  });
+
+  // Actually pass the stream to ShareJS
+  share.listen(stream);
+}));
+```
+
+## Accessing the client library
 
 From node.js:
 
