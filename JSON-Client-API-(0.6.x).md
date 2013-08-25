@@ -8,38 +8,28 @@ var myObject = { todo: [] };
 doc.set( myObject );
 
 // Get the document's JSON object
-docObject = doc.get(); // => {'todo': 'nothing here'};
+docObject = doc.get(); // => {'todo':[]}
 
-// Get the "todo" subdoc - this creates a new context that must be tracked -> use sparingly
-todo = doc.getContextAt('todo');
+// Get the "todo" subdoc
+todo = doc.at('todo');
 
 // print out the "todo" subdoc
-console.log( todo.get(); ) // => 'nothing here';
-
-// Set the "todo" subdoc to a completely different value
-todo.set([]);
-
-// Print out the "todo" subdoc again
-console.log( todo.get(); ) // => [];
+console.log( todo.get(); ) // => []
 
 // Push a value to the "todo" subdoc
-todo.push({ item: 'take out the garbage', deadline: '8/14/2021', done: false });
+todo.push('take out the garbage');
 
 // Print out the "todo" subdoc again
-console.log( todo.get() ); // => [{ item: 'take out the garbage', deadline: '8/14/2021', done: false }]
+console.log( todo.get(); ) // => ['take out the garbage']
 
-// change the first item text
-todo.remove([0, 'item', 13], 7);
-todo.insert([0, 'item', 13], 'trash');
+// Set the "todo" subdoc to a completely different value
+todo.set('some string value');
 
-// Set the first todo item to done
-todo.set([0, 'done'], true);
-
-// Print out the first "todo" 
-console.log( todo.get([0]) ); // => { item: 'take out the trash', deadline: '8/14/2021', done: true }
+// Print out the "todo" subdoc again
+console.log( todo.get(); ) // => 'some string value'
 
 // Get the document JSON object again
-doc.get(); // => {'todo':'some string value'};
+doc.get(); // => {'todo':'some string value'}
 
 // Create event when something is inserted into the doc
 todo.on('insert', function (pos, item) {
@@ -54,30 +44,9 @@ todo.on('child op', function (path, op) {
     // ...
   }
 })
-
-// IMPORTANT: remove the todo context when we are done with it
-todo.destroy();
 ```
 
 ## This API is not yet stable, and may change at any time!
-
-#### A note on paths ####
-Locations within a JSON object are uniquely identified by a path consisting of hash keys and array indices. For example, given the following object:
-
-    obj = {
-      a: 'v',
-      b: {
-        i: 'x',
-        ii: [
-          'y',
-          'z'
-        ]
-      }
-    }
-
-    resolvePath(['a']) == 'v'
-    resolvePath(['b', 'i']) == 'x'
-    resolvePath(['b', 'ii', 1]) == 'z'
 
 * **doc.at(path...)**
 
