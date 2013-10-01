@@ -20,6 +20,7 @@
 - [[REST API]]
 - [[0.7 Status]]
 - [[0.7 JSON Client API]]
+- [[0.7 Documents]]
 
 ## OT Operation specifics
 
