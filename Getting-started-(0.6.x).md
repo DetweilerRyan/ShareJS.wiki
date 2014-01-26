@@ -99,7 +99,7 @@ And add this code:
     <script>
         var editor = ace.edit("editor");
 
-        sharejs.open('hello', 'text', 'http://localhost:8000', function(doc, error) {
+        sharejs.open('hello', 'text', 'http://localhost:8000', function(error, doc) {
 	        doc.attach_ace(editor);
         });
 	</script>
