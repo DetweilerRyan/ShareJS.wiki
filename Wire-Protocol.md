@@ -1,5 +1,5 @@
-Wire protocol
-=============
+> This document describes the wire protocol of sharejs 0.6. It has not been updated for 0.7 yet.
+
 
 > Protocol version 2. Some of this stuff (the metadata operations) are not implemented yet.
 
