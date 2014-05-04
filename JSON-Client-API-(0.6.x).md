@@ -102,7 +102,7 @@ Subscribing to an event with `subdoc.on` returns a `listener` object. Unsubscrib
 passing the `listener` returned by `subdoc.on` to `subdoc.removeListener(listener)`. Thus, to add and remove a listener to the `insert` event:
 
     var listener = subdoc.on('insert', function (position, data) { ... });
-    subdoc.removeListener(lister);
+    subdoc.removeListener(listener);
 
 * **insert**
 
@@ -110,9 +110,10 @@ passing the `listener` returned by `subdoc.on` to `subdoc.removeListener(listene
     subdoc.on('insert', function (position, data) { ... })
     ```
 
-    *(Strings and lists)*
-    Emitted when a remote client inserts an item into the list, or inserts text
-    into the string. Call `subdoc.get()` to get the new value.
+    *(Strings, lists and objects)*
+    Emitted when a remote client inserts an item into the list, adds a 
+    key/value pair to an object, or inserts text into the string. Call
+    `subdoc.get()` to get the new value.
 
 * **delete**
 
@@ -120,9 +121,10 @@ passing the `listener` returned by `subdoc.on` to `subdoc.removeListener(listene
     subdoc.on('delete', function (position, data) { ... })
     ```
 
-    *(Strings and lists)*
-    Emitted when a remote client removes an item from the list, or deletes text
-    from the string. `data` contains the item or text that was removed.
+    *(Strings, lists and objects)*
+    Emitted when a remote client removes an item from the list, deletes
+    a key/value pair from an object, or deletes text from the string.
+    `data` contains the item or text that was removed.
 
 * **replace**
 
