@@ -113,7 +113,8 @@ passing the `listener` returned by `subdoc.on` to `subdoc.removeListener(listene
     *(Strings, lists and objects)*
     Emitted when a remote client inserts an item into the list, adds a 
     key/value pair to an object, or inserts text into the string. Call
-    `subdoc.get()` to get the new value.
+    `subdoc.get()` to get the new value. `position` is the position in
+    string, index of the array, or key of the object.
 
 * **delete**
 
@@ -124,7 +125,8 @@ passing the `listener` returned by `subdoc.on` to `subdoc.removeListener(listene
     *(Strings, lists and objects)*
     Emitted when a remote client removes an item from the list, deletes
     a key/value pair from an object, or deletes text from the string.
-    `data` contains the item or text that was removed.
+    `data` contains the item or text that was removed. `position` is
+    the position in string, index of the array, or key of the object.
 
 * **replace**
 
