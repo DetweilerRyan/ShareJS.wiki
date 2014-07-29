@@ -1,4 +1,4 @@
-## 0.7 -> 0.8 (*in progress in the 0.8 branc*)
+## 0.7 -> 0.8 (*in progress in the 0.8 branch*)
 
 0.8 is a much more minor release than 0.7 was. A lot of APIs are being revisited & cleaned up. Some features which exist in 0.7 are being removed from sharejs.
 
