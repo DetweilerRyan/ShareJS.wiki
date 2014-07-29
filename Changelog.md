@@ -1,3 +1,26 @@
+## 0.7 -> 0.8 (*in progress in the 0.8 branc*)
+
+0.8 is a much more minor release than 0.7 was. A lot of APIs are being revisited & cleaned up. Some features which exist in 0.7 are being removed from sharejs.
+
+The plan:
+[ ] Tests for everything
+[ ] Example code
+[X] Queries will have `docMode:'subscribe'` removed. If you want to subscribe to query results, do it yourself.
+[ ] bulkSubscribe / bulkFetch are being renamed 'subscribe' and 'fetch'. (I'm going to make those methods work with a list or something).
+[X] The REST API and middleware have been pulled out to [share/rest](https://github.com/share/rest) and [share/middleware](https://github.com/share/middleware) respectively. ShareJS now only contains code to manage the streaming client/server API.
+[X] The subscription callback has been removed
+[X] Moved to browserify
+[X] Removed microevent. Doc, Connection and Query are nodejs `EventEmitter` objects now. (Thanks browserify!)
+
+
+## 0.7 alpha -> 0.7.0
+
+The API has frozen, and further API changes will be released in the 0.8 refactoring.
+
+Fixed a longstanding bug with query subscriptions. The bug was triggered if you had an outstanding query with `docMode:'sub'`, created a document in the client and then the document was edited immediately by middleware. This has been fixed by disabling docMode:sub and emulating it in the client.
+
+Presence & cursors are implemented in sharejs, but they aren't supported in livedb yet.
+
 ## Version 0.7 alpha
 
 **Its all new code** That means, new bugs, new APIs across the whole stack. [Watch a video with the new features](http://www.youtube.com/watch?v=uDzME15UxVM).
