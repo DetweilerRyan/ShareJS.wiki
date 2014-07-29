@@ -3,14 +3,15 @@
 0.8 is a much more minor release than 0.7 was. A lot of APIs are being revisited & cleaned up. Some features which exist in 0.7 are being removed from sharejs.
 
 The plan:
-[ ] Tests for everything
-[ ] Example code
-[X] Queries will have `docMode:'subscribe'` removed. If you want to subscribe to query results, do it yourself.
-[ ] bulkSubscribe / bulkFetch are being renamed 'subscribe' and 'fetch'. (I'm going to make those methods work with a list or something).
-[X] The REST API and middleware have been pulled out to [share/rest](https://github.com/share/rest) and [share/middleware](https://github.com/share/middleware) respectively. ShareJS now only contains code to manage the streaming client/server API.
-[X] The subscription callback has been removed
-[X] Moved to browserify
-[X] Removed microevent. Doc, Connection and Query are nodejs `EventEmitter` objects now. (Thanks browserify!)
+
+- [ ] Tests for everything
+- [ ] Example code
+- [X] Queries will have `docMode:'subscribe'` removed. If you want to subscribe to query results, do it yourself.
+- [ ] bulkSubscribe / bulkFetch are being renamed 'subscribe' and 'fetch'. (I'm going to make those methods work with a list or something).
+- [X] The REST API and middleware have been pulled out to [share/rest](https://github.com/share/rest) and [share/middleware](https://github.com/share/middleware) respectively. ShareJS now only contains code to manage the streaming client/server API.
+- [X] The subscription callback has been removed
+- [X] Moved to browserify
+- [X] Removed microevent. Doc, Connection and Query are nodejs `EventEmitter` objects now. (Thanks browserify!)
 
 
 ## 0.7 alpha -> 0.7.0
