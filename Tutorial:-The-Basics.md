@@ -36,7 +36,7 @@ From the command line:
 	> mkdir ./src ./lib
 
 	# install npm dependencies
-	>  npm install share connect@2.x browserchannel
+	>  npm install share connect@"<3.0.0" browserchannel
 
 	# install redis, which is required by share, but isn't installed by npm
 	> cd ./node_modules/share
