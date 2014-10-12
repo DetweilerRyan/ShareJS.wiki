@@ -36,7 +36,7 @@ From the command line:
 	> mkdir ./src ./lib
 
 	# install npm dependencies
-	>  npm install share connect browserchannel
+	>  npm install share connect@2.x browserchannel
 
 	# install redis, which is required by share, but isn't installed by npm
 	> cd ./node_modules/share
@@ -74,7 +74,7 @@ server. In `./src/index.coffee`:
 	connect = require('connect')
 
 	# create a Connect server
-	server = connect.createServer()
+	server = connect()
 	# attach a static file server that serves files from our static directory
 	server.use(connect['static'](__dirname + "/../static"))
 
