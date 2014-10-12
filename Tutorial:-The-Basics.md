@@ -36,7 +36,7 @@ From the command line:
 	> mkdir ./src ./lib
 
 	# install npm dependencies
-	>  npm install share connect@"<3.0.0" browserchannel
+	>  npm install share@"<0.7.0" connect@"<3.0.0" browserchannel
 
 	# install redis, which is required by share, but isn't installed by npm
 	> cd ./node_modules/share
@@ -150,7 +150,7 @@ to them from our static directory. npm installs local modules in `./node_modules
 our project root:
 
 	> ln -s ../node_modules/browserchannel/dist/bcsocket.js ./static
-	> ln -s ../node_modules/share/webclient/ ./static
+	> ln -s ../node_modules/share/webclient ./static
 
 We use `..` because even though we are in our project root, the symlink path must be relative
 to the final location, in this case, `./static`.
