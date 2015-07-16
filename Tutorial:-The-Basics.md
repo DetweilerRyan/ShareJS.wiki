@@ -120,7 +120,7 @@ ShareJSOpts =
 	db: {type: "none" } # no persistence</b>
 
 # create a Connect server
-server = connect.createServer()
+server = connect()
 # attach a static file server that serves files from our static directory
 server.use(connect['static'](__dirname + "/../static"))
 
