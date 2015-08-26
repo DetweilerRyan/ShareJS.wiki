@@ -8,5 +8,6 @@ OT type Serialization:
  - client serialization:
     - NA, the client never sends the snapshot to the server; therefore, the client never needs to serialize the snapshot.
 
- - server serialization:
- - server deserialization:
+ - db serialization:
+ - db deserialization:
+  - deserialize here -> Livedb.prototype._getSnapshot(
