@@ -10,5 +10,6 @@ OT type Serialization:
 
  - db serialization:
   - serialize here -> Livedb.prototype._writeSnapshotAfterSubmit
+  - we don't have access to the registerd types from outside the OT module; therefore, we should implemented ot.serialize( snapshot ) and ot.deserialize( snapshot ) functions.
  - db deserialization:
   - deserialize here -> Livedb.prototype._getSnapshot
